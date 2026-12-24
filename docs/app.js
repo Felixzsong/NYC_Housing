@@ -46,10 +46,11 @@
   const MEASURES = ["housing", "calls", "subway", "parks"];
   const VIEWS = { 1: "2026", 0: "2025", change: "Change" };
   const LEVELS = ["Off", "Some", "A lot"];
-  const BLUE = d3.interpolateRgbBasis(["#cce3fd", "#6aabf1", "#2370cd", "#0f4a96"]);
-  const ORANGE = d3.interpolateRgbBasis(["#fde3d3", "#f9ad84", "#e76624", "#a83f0c"]);
-  const DIV = d3.interpolateRgbBasis(["#2370cd", "#84b9f3", "#efefef", "#f2a0a0", "#dc3c3d"]);
-  const RATING = [["All acceptable", "#257de0"], ["Mixed", "#f2a600"], ["None acceptable", "#dc3c3d"]];
+  const GREEN = d3.interpolateRgbBasis(["#d3e8d2", "#7dbd9a", "#1c8a68", "#0b4a37"]);
+  const CLAY = d3.interpolateRgbBasis(["#f8e6cd", "#ecb083", "#cc6238", "#8a2611"]);
+  const DIV = d3.interpolateRgbBasis(["#00795c", "#7dbfa6", "#f1eee4", "#e6a288", "#b8391f"]);
+  // Checked for colorblind separation: green, ochre and clay stay distinct.
+  const RATING = [["All acceptable", "#00795c"], ["Mixed", "#e3a21a"], ["None acceptable", "#b8391f"]];
 
   const zipRate = (z, y) => 1000 * Z[z].total[y] / Z[z].population;
   // A percentage change means little on a handful of violations, so small ZIP areas get none.
@@ -143,18 +144,18 @@
     const val = (b) => (state.layer === "overall" ? score?.[b] : change ? L.change(b) : L.value(b, +state.view));
     const fmt = change ? L.cfmt : L.fmt;
     let color, ramp;
-    if (state.layer === "overall") { ramp = BLUE; const s = d3.scaleLinear([0, 100], [0, 1]); color = (v) => ramp(s(v)); }
+    if (state.layer === "overall") { ramp = GREEN; const s = d3.scaleLinear([0, 100], [0, 1]); color = (v) => ramp(s(v)); }
     else if (change) {
       const m = d3.max(names, (b) => Math.abs(L.change(b)));
       ramp = L.good > 0 ? (t) => DIV(1 - t) : DIV;
       color = (v) => ramp(0.5 + v / m / 2);
     } else {
-      ramp = L.good > 0 ? BLUE : ORANGE;
+      ramp = L.good > 0 ? GREEN : CLAY;
       const [lo, hi] = d3.extent(names.flatMap((b) => [L.value(b, 0), L.value(b, 1)]));   // same scale both years
       const s = (state.layer === "subway" ? d3.scaleSqrt : d3.scaleLinear)([lo, hi], [0.05, 1]);
       color = (v) => ramp(s(v));
     }
-    boro.attr("fill", (f) => { const v = val(f.properties.name); return v == null ? "#cfd4da" : dots ? "#fff" : color(v); })
+    boro.attr("fill", (f) => { const v = val(f.properties.name); return v == null ? "#c9c8bb" : dots ? "#fffdf6" : color(v); })
       .classed("on", (f) => f.properties.name === state.selected)
       .attr("aria-label", (f) => { const v = val(f.properties.name); return `${f.properties.name}: ${v == null ? "no score" : fmt(v)}`; })
       .on("mousemove", (e, f) => { const v = val(f.properties.name); if (v != null) tip(e, f.properties.name, change ? `${fmt(v)} from 2025` : `${fmt(v)} ${L.fact ?? "out of 100"}`); })
@@ -168,7 +169,7 @@
     if (byZip) {
       const zv = (z) => (change ? zipChange(z) : zipRate(z, +state.view));
       const text = (z) => { const v = zv(z); return v == null ? "Too few violations to compare" : change ? `${signed(v)} from 2025` : `${v.toFixed(0)} violations per 1,000 residents`; };
-      zip.attr("fill", (f) => { const v = zv(f.properties.zip); return v == null ? "#cfd4da" : change ? DIV(zipColor.change(v)) : ORANGE(zipColor.rate(v)); })
+      zip.attr("fill", (f) => { const v = zv(f.properties.zip); return v == null ? "#c9c8bb" : change ? DIV(zipColor.change(v)) : CLAY(zipColor.rate(v)); })
         .classed("on", (f) => f.properties.zip === state.zip)
         .attr("aria-label", (f) => `${f.properties.zip}, ${Z[f.properties.zip].name}: ${text(f.properties.zip)}`)
         .on("mousemove", (e, f) => tip(e, `${f.properties.zip} ${zipName(f.properties.zip)}`, text(f.properties.zip)));
@@ -182,7 +183,7 @@
     }
     $("layer-note").textContent = change ? L.changeNote : L.note;
     const ends = change ? L.cends : L.ends;
-    const none = el("i"); none.style.background = "#cfd4da";
+    const none = el("i"); none.style.background = "#c9c8bb";
     $("legend").replaceChildren(...(dots
       ? RATING.map(([t, c]) => { const i = el("i"); i.style.background = c; return el("span", {}, i, t); })
       : [(() => { const i = el("i", { className: "ramp" }); i.style.background = `linear-gradient(90deg, ${d3.range(0, 1.01, 0.1).map((t) => ramp(t))})`; return el("span", {}, ends[0], i, ends[1]); })(),
@@ -269,16 +270,16 @@
     const s = d3.create("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
       .attr("aria-label", `${c.title}, ${b}. ` + series.map((r, j) => `${data.years[j]}: ` + r.map((v, i) => `${month(i)} ${v == null ? "none" : c.fmt(v)}`).join(", ")).join(". "));
     for (const t of y.ticks(4)) {
-      s.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(t)).attr("y2", y(t)).attr("stroke", "#e6e9ed");
+      s.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(t)).attr("y2", y(t)).attr("stroke", "#e3dfce");
       s.append("text").attr("x", m.l - 6).attr("y", y(t) + 4).attr("text-anchor", "end").text(c.fmt(t));
     }
     series[0].forEach((_, i) => { if (i % 2 === 0) s.append("text").attr("x", x(i)).attr("y", H - 5).attr("text-anchor", "middle").text(month(i)); });
-    const line = d3.line((_, i) => x(i), (v) => y(v)).defined((v) => v != null), colors = ["#8b939d", "#1757ac"];
+    const line = d3.line((_, i) => x(i), (v) => y(v)).defined((v) => v != null), colors = ["#949b86", "#00795c"];
     series.forEach((r, j) => s.append("path").attr("d", line(r)).attr("fill", "none").attr("stroke", colors[j]).attr("stroke-width", 2).attr("stroke-linejoin", "round"));
     const ends = series.map((r) => y(r.at(-1)));
     if (Math.abs(ends[0] - ends[1]) < 13) { const mid = (ends[0] + ends[1]) / 2, up = ends[1] <= ends[0] ? 1 : 0; ends[up] = mid - 7; ends[1 - up] = mid + 7; }
-    ends.forEach((e, j) => s.append("text").attr("class", "key").attr("x", W - m.r + 6).attr("y", e + 4).style("fill", j ? colors[1] : "#5b626b").text(data.years[j]));
-    const cross = s.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#8b939d").attr("display", "none");
+    ends.forEach((e, j) => s.append("text").attr("class", "key").attr("x", W - m.r + 6).attr("y", e + 4).style("fill", j ? colors[1] : "#586459").text(data.years[j]));
+    const cross = s.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#949b86").attr("display", "none");
     const read = el("p", { className: "sub", textContent: "Point at the chart for monthly figures." });
     s.on("pointermove", (e) => {
       const i = Math.max(0, Math.min(series[0].length - 1, Math.round(x.invert(d3.pointer(e)[0]))));
