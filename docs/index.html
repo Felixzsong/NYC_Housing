@@ -14,7 +14,8 @@
   <nav><a href="#explore">Map</a><a href="#complaints">311 complaints</a><a href="#method">Method</a></nav>
 </header>
 <main>
-<section id="explore" class="workspace" aria-label="Map">
+<section id="explore" class="panel" aria-label="Map">
+<div class="workspace">
   <div class="map-col">
     <div class="layers" id="layers" role="group" aria-label="Map layer"></div>
     <div class="map-tools">
@@ -32,18 +33,19 @@
     <div id="side" aria-live="polite"></div>
     <form id="weights" onsubmit="return false"></form>
   </aside>
+</div>
 </section>
 
-<section id="complaints" class="band">
+<section id="complaints" class="panel band">
   <h2>What people call 311 about</h2>
   <p class="lede">Change in complaints from 2025 to 2026, January 1 to November 15. Point at a cell for the counts.</p>
   <div class="table-wrap"><table id="heat"></table></div>
 </section>
 
-<section id="method" class="band prose">
+<section id="method" class="panel band prose">
   <h2>How this works</h2>
   <h3>The borough ranking</h3>
-  <p>For each measure, the best borough gets 100 and the worst gets 0, with the others placed in between. The overall score is the average, weighted by the priorities you set. It always uses 2026 figures. Rent and crime are not included, so treat this as a comparison of living conditions, not a full answer to where you should live.</p>
+  <p>For each measure, the best borough gets 100 and the worst gets 0, with the others placed in between. The overall score is the average, weighted by where you set each slider: a measure at 10 counts twice as much as one at 5, and one at 0 is left out. It always uses 2026 figures. Rent and crime are not included, so treat this as a comparison of living conditions, not a full answer to where you should live.</p>
   <h3>The measures</h3>
   <ul>
     <li><b>Housing.</b> Housing code violations per 1,000 residents, January 1 to November 15, by ZIP area and borough. The city finds violations by inspecting, often after a complaint, so counts depend on who reports problems. Areas with many rental buildings also have more homes that can be cited.</li>

@@ -92,17 +92,24 @@ def parks():
         boro[b] = {"share": [round(x[x.year == y].ok.mean(), 4) for y in YEARS],
                    "n": [int((x.year == y).sum()) for y in YEARS],
                    "monthly": [[None if pd.isna(v) else round(v, 4) for v in x[x.year == y].groupby("m").ok.mean().reindex(range(1, 10))] for y in YEARS]}
-    sites = []
+    sites, area_of = [], zip_area_lookup()
     for pid, x in j.groupby("Prop ID"):
         r = x.iloc[0]
         p = shapely.from_wkt(r.Multipolygon).representative_point()
         name = next((v for v in (r["Site Name"], r["Prop Name"], r["Site Location"], pid) if isinstance(v, str)), pid)
-        # [name, borough index, lon, lat, acceptable 2025, rated 2025, acceptable 2026, rated 2026]
+        # [name, borough index, lon, lat, acceptable 2025, rated 2025, acceptable 2026, rated 2026, ZIP area or ""]
         row = [name.strip(), BOROUGHS.index(r.borough), round(p.x, 5), round(p.y, 5)]
         for y in YEARS:
             row += [int(x[x.year == y].ok.sum()), int((x.year == y).sum())]
+        row.append(area_of.get(str(r.ZipCode)[:5], ""))   # a few large parks list several ZIPs: use the first
         sites.append(row)
     return boro, sites
+
+
+def zip_area_lookup():
+    """NYC Health groups some small ZIP codes into one area; its label lists the members."""
+    return {m.strip(): f["properties"]["MODZCTA"] for f in json.loads((RAW / "modzcta.geojson").read_text())["features"]
+            for m in f["properties"]["label"].split(",") if m.strip()}
 
 
 def housing(areas):
@@ -114,10 +121,7 @@ def housing(areas):
     def counts(x):
         return {k: [int(x[f.loc[x.index] & (x.inspection_year == y)].n.sum()) for y in YEARS] for k, f in flags.items()}
 
-    # NYC Health groups some small ZIP codes into one area; its label lists the members.
-    area_of = {m.strip(): f["properties"]["MODZCTA"] for f in json.loads((RAW / "modzcta.geojson").read_text())["features"]
-               for m in f["properties"]["label"].split(",") if m.strip()}
-    d["area"] = d.postcode.map(area_of)
+    d["area"] = d.postcode.map(zip_area_lookup())
     lost = d[d.area.isna()].n.sum()
     print(f"violations with no usable ZIP: {lost} of {d.n.sum()}")
     by_area = {z: g for z, g in d.groupby("area")}
@@ -153,6 +157,7 @@ def main():
     for b in BOROUGHS:
         t, r, v = c[b]["total"], s[b]["daily"], h[b]["total"]
         print(f"{b:14} housing {v} {v[1]/v[0]-1:+.1%} | 311 ex-water {t[1]/t[0]-1:+.1%} | subway {r[1]/r[0]-1:+.1%} | parks {[round(float(q), 3) for q in p[b]['share']]}")
+    print(sum(not x[8] for x in sites), "sites without a ZIP area")
     print(len(sites), "park sites,", len(zips), "ZIP areas")
 
 

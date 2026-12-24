@@ -21,9 +21,9 @@
 
   // good: which direction is better. value(b, y): y is 0 for 2025, 1 for 2026.
   const LAYERS = {
-    overall: { tab: "Best overall", note: "Weighted score out of 100 for 2026. Set your priorities beside the map.",
+    overall: { tab: "Best overall", note: "Weighted score out of 100 for 2026. Choose a borough to zoom in.",
       ends: ["Lower score", "Higher score"], fmt: (v) => String(Math.round(v)) },
-    housing: { tab: "Housing violations", good: -1, short: "Housing violations", note: "Housing code violations per 1,000 residents, January 1 to November 15. Choose a ZIP area for its details.",
+    housing: { tab: "Housing violations", good: -1, short: "Housing violations", note: "Housing code violations per 1,000 residents, January 1 to November 15. Choose a borough, then a neighborhood.",
       changeNote: "Change in the number of housing code violations, 2025 to 2026.",
       value: (b, y) => 1000 * B[b].housing.total[y] / B[b].population, change: (b) => ratio(B[b].housing.total), fmt: (v) => v.toFixed(0), cfmt: signed,
       fact: "per 1,000 residents", ends: ["Fewer violations", "More violations"], cends: ["Fewer violations", "More violations"] },
@@ -45,7 +45,6 @@
   };
   const MEASURES = ["housing", "calls", "subway", "parks"];
   const VIEWS = { 1: "2026", 0: "2025", change: "Change" };
-  const LEVELS = ["Off", "Some", "A lot"];
   const GREEN = d3.interpolateRgbBasis(["#d3e8d2", "#7dbd9a", "#1c8a68", "#0b4a37"]);
   const CLAY = d3.interpolateRgbBasis(["#f8e6cd", "#ecb083", "#cc6238", "#8a2611"]);
   const DIV = d3.interpolateRgbBasis(["#00795c", "#7dbfa6", "#f1eee4", "#e6a288", "#b8391f"]);
@@ -57,7 +56,7 @@
   const zipChange = (z) => (Z[z].total[0] >= 100 ? ratio(Z[z].total) : null);
   const zipColor = { rate: d3.scaleSqrt([0, d3.max(Object.keys(Z), (z) => Math.max(zipRate(z, 0), zipRate(z, 1)))], [0, 1]), change: d3.scaleLinear([-0.4, 0.4], [0, 1]).clamp(true) };
 
-  const state = { layer: "overall", view: "1", selected: null, zip: null, weights: { housing: 1, calls: 1, subway: 1, parks: 1 } };
+  const state = { layer: "overall", view: "1", selected: null, zip: null, weights: { housing: 5, calls: 5, subway: 5, parks: 5 } };
 
   function scores() {
     const parts = {};
@@ -80,11 +79,24 @@
   let k = d3.zoomIdentity;
   const zoom = d3.zoom().scaleExtent([1, 24]).on("zoom", (e) => { k = e.transform; root.attr("transform", k); place(); });
   svg.call(zoom).on("dblclick.zoom", null);
-  const motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 250;
-  const step = (f) => svg.transition().duration(motion).call(zoom.scaleBy, f);
+  const motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1;
+  const step = (f) => svg.transition().duration(250 * motion).call(zoom.scaleBy, f);
+  /** Pan and zoom over half a second to the chosen neighborhood or borough, or back to the city. */
+  function focusMap(ms = 500) {
+    const f = state.zip ? zipGeo.features.find((x) => x.properties.zip === state.zip)
+      : state.selected ? geo.features.find((x) => x.properties.name === state.selected) : null;
+    let to = d3.zoomIdentity;
+    if (f) {
+      const { clientWidth: w, clientHeight: h } = $("map-wrap"), [[x0, y0], [x1, y1]] = path.bounds(f);
+      const s = Math.min(state.zip ? 9 : 5, (state.zip ? 0.4 : 0.86) * Math.min(w / (x1 - x0), h / (y1 - y0)));
+      to = d3.zoomIdentity.translate(w / 2 - s * (x0 + x1) / 2, h / 2 - s * (y0 + y1) / 2).scale(s);
+    }
+    if (ms * motion) svg.transition().duration(ms).ease(d3.easeCubicInOut).call(zoom.transform, to);
+    else svg.interrupt().call(zoom.transform, to);
+  }
   $("zin").onclick = () => step(1.8);
   $("zout").onclick = () => step(1 / 1.8);
-  $("zfit").onclick = () => svg.transition().duration(motion).call(zoom.transform, d3.zoomIdentity);
+  $("zfit").onclick = () => select(null);
 
   const boro = gB.selectAll("path").data(geo.features).join("path").attr("class", "boro")
     .attr("tabindex", 0).attr("role", "button")
@@ -92,11 +104,13 @@
     .on("keydown", (e, f) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(f.properties.name); } });
   const site = gS.selectAll("circle").data(data.sites).join("circle").attr("class", "site")
     .on("mousemove", (e, d) => tip(e, d[0], siteText(d))).on("mouseleave", hideTip)
-    .on("click", (e, d) => { tip(e, d[0], siteText(d)); });
+    .on("click", (e, d) => { if (names[d[1]] !== state.selected) select(names[d[1]]); else tip(e, d[0], siteText(d)); });
+  // The first click goes to the borough; once there, a click opens the neighborhood.
+  const pick = (z) => (Z[z].borough === state.selected ? selectZip(z) : select(Z[z].borough));
   const zip = gZ.selectAll("path").data(zipGeo.features).join("path").attr("class", "zip")
     .attr("tabindex", 0).attr("role", "button")
-    .on("click", (e, f) => selectZip(f.properties.zip))
-    .on("keydown", (e, f) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectZip(f.properties.zip); } })
+    .on("click", (e, f) => pick(f.properties.zip))
+    .on("keydown", (e, f) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(f.properties.zip); } })
     .on("mouseleave", hideTip);
   const edge = gE.selectAll("path").data(geo.features).join("path").attr("class", "edge");
   const label = gL.selectAll("text").data(names).join("text").attr("class", "lab");
@@ -114,8 +128,8 @@
     projection.fitExtent([[16, 16], [w - 16, h - 16]], geo);
     boro.attr("d", path); zip.attr("d", path); edge.attr("d", path);
     site.each(function (d) { const [x, y] = projection([d[2], d[3]]); this.setAttribute("cx", x); this.setAttribute("cy", y); });
-    zoom.translateExtent([[0, 0], [w, h]]).extent([[0, 0], [w, h]]);
-    place();
+    zoom.translateExtent([[-w / 2, -h / 2], [1.5 * w, 1.5 * h]]).extent([[0, 0], [w, h]]);
+    place(); focusMap(0);
   }
   function place() {
     const size = $("map-wrap").clientWidth < 600 ? 12 : 15;
@@ -125,7 +139,7 @@
       d3.select(this).select(".l2").attr("dy", "1.2em");
     });
     const r = Math.min(7, 2.4 * Math.sqrt(k.k));
-    site.attr("r", r / k.k).attr("stroke-width", 0.6 / k.k);
+    if (state.layer === "parks") site.attr("r", r / k.k).attr("stroke-width", 0.6 / k.k);
   }
   function tip(e, title, text) {
     const t = $("tip"), box = $("map-wrap").getBoundingClientRect();
@@ -163,19 +177,28 @@
     boro.filter(".on").raise();
     label.select(".l1").text((b) => b);
     label.select(".l2").text((b) => { const v = val(b); return v == null ? "" : fmt(v); });
+    // Housing is known for every ZIP area. Other layers show the outlines once a borough is chosen.
     const byZip = state.layer === "housing";
-    gZ.attr("display", byZip ? null : "none"); gE.attr("display", byZip ? null : "none");
-    gL.attr("display", byZip && state.zip ? "none" : null);   // labels would cover the chosen ZIP
-    if (byZip) {
-      const zv = (z) => (change ? zipChange(z) : zipRate(z, +state.view));
-      const text = (z) => { const v = zv(z); return v == null ? "Too few violations to compare" : change ? `${signed(v)} from 2025` : `${v.toFixed(0)} violations per 1,000 residents`; };
-      zip.attr("fill", (f) => { const v = zv(f.properties.zip); return v == null ? "#c9c8bb" : change ? DIV(zipColor.change(v)) : CLAY(zipColor.rate(v)); })
-        .classed("on", (f) => f.properties.zip === state.zip)
-        .attr("aria-label", (f) => `${f.properties.zip}, ${Z[f.properties.zip].name}: ${text(f.properties.zip)}`)
-        .on("mousemove", (e, f) => tip(e, `${f.properties.zip} ${zipName(f.properties.zip)}`, text(f.properties.zip)));
-      zip.filter(".on").raise();
-      edge.classed("on", (f) => f.properties.name === state.selected && !state.zip);
-    }
+    const zv = (z) => (change ? zipChange(z) : zipRate(z, +state.view));
+    const zipText = (z) => {
+      if (!byZip) return "Choose for neighborhood details";
+      const v = zv(z);
+      return v == null ? "Too few violations to compare" : change ? `${signed(v)} from 2025` : `${v.toFixed(0)} violations per 1,000 residents`;
+    };
+    const away = (b) => state.selected && b !== state.selected;
+    boro.classed("away", (f) => away(f.properties.name));
+    site.classed("away", (d) => away(names[d[1]]));
+    zip.attr("display", (f) => (byZip || Z[f.properties.zip].borough === state.selected ? null : "none"))
+      .classed("away", (f) => away(Z[f.properties.zip].borough))
+      .classed("on", (f) => f.properties.zip === state.zip)
+      .classed("outline", !byZip)
+      .attr("fill", (f) => { if (!byZip) return "transparent"; const v = zv(f.properties.zip); return v == null ? "#c9c8bb" : change ? DIV(zipColor.change(v)) : CLAY(zipColor.rate(v)); })
+      .attr("aria-label", (f) => `${f.properties.zip}, ${zipName(f.properties.zip)}: ${zipText(f.properties.zip)}`)
+      .on("mousemove", (e, f) => tip(e, `${f.properties.zip} ${zipName(f.properties.zip)}`, zipText(f.properties.zip)));
+    zip.filter(".on").raise();
+    gE.attr("display", byZip || state.selected ? null : "none");
+    edge.classed("on", (f) => f.properties.name === state.selected);
+    label.attr("display", (b) => (state.selected ? "none" : null));   // the panel names the place once zoomed in
     gS.attr("display", dots ? null : "none");
     if (dots) {
       const y = +state.view;
@@ -192,7 +215,7 @@
 
   function drawSide(score) {
     const side = $("side");
-    if (state.layer === "housing" && state.zip) return drawZip(side, state.zip);
+    if (state.zip) return drawZip(side, state.zip);
     if (state.selected) return drawBorough(side, state.selected, score);
     const overall = state.layer === "overall", L = LAYERS[state.layer], change = state.view === "change" && !overall;
     const v = (b) => (overall ? score?.[b] : change ? L.change(b) : L.value(b, +state.view));
@@ -223,19 +246,39 @@
         el("span", { className: "sc", textContent: change ? signed(v(z)) : v(z).toFixed(0) }))))));
   }
 
+  const parksIn = (z) => {
+    const s = data.sites.filter((d) => d[8] === z);
+    return { sites: s.length, ok: [0, 1].map((y) => d3.sum(s, (d) => d[4 + 2 * y])), n: [0, 1].map((y) => d3.sum(s, (d) => d[5 + 2 * y])) };
+  };
+
   function drawZip(side, z) {
-    const a = Z[z], order = d3.sort(Object.keys(Z), (q) => -zipRate(q, 1)), place = order.indexOf(z) + 1, c = zipChange(z);
-    const row = (k, get, note) => el("div", { className: "fact still" }, el("span", { className: "k", textContent: k }), el("span", { className: "v", textContent: get(1) }), el("small", { textContent: note }), el("small", { textContent: `${get(0)} in 2025` }));
+    const a = Z[z], b = a.borough, c = zipChange(z), p = parksIn(z);
+    const place = d3.sort(Object.keys(Z), (q) => -zipRate(q, 1)).indexOf(z) + 1;
+    const row = (k, v, note, right) => el("div", { className: "fact still" }, el("span", { className: "k", textContent: k }), el("span", { className: "v", textContent: v }), el("small", { textContent: note }), el("small", { textContent: right }));
+    const count = (k, key, note) => row(k, int(a[key][1]), note, `${int(a[key][0])} in 2025`);
+    const share = (y) => (p.n[y] ? d3.format(".0%")(p.ok[y] / p.n[y]) : "none rated");
     side.replaceChildren(
-      el("button", { type: "button", className: "link", textContent: `Back to ${state.selected ?? "all boroughs"}`, onclick: () => selectZip(null) }),
-      el("h2", { textContent: `${z} ${zipName(z)}` }),
-      el("p", { className: "sub", textContent: `${a.borough}, about ${int(a.population)} residents. Ranks ${place} of ${order.length} ZIP areas for violations per resident, where 1 has the most.` }),
-      row("Per 1,000 residents", (y) => zipRate(z, y).toFixed(0), "housing code violations"),
-      row("All violations", (y) => int(a.total[y]), c == null ? "too few for a percentage" : `${signed(c)} from 2025`),
-      row("Immediately hazardous", (y) => int(a.C[y]), "Class C"),
-      row("Hazardous", (y) => int(a.B[y]), "Class B"),
-      row("Non-hazardous", (y) => int(a.A[y]), "Class A"),
-      row("Rent-impairing", (y) => int(a.impairing[y]), "can allow a tenant to withhold rent"));
+      el("button", { type: "button", className: "link", textContent: `Back to ${b}`, onclick: () => selectZip(null) }),
+      el("h2", { textContent: zipName(z) }),
+      el("p", { className: "sub", textContent: `ZIP ${z}, ${b}. About ${int(a.population)} residents.` }),
+      el("h3", { className: "group", textContent: "In this neighborhood" }),
+      row("Housing violations", zipRate(z, 1).toFixed(0), "per 1,000 residents", `${b}: ${LAYERS.housing.value(b, 1).toFixed(0)}`),
+      el("p", { className: "sub", textContent: `Ranks ${place} of ${Object.keys(Z).length} ZIP areas, where 1 has the most.` }),
+      row("All violations", int(a.total[1]), c == null ? "too few for a percentage" : `${signed(c)} from 2025`, `${int(a.total[0])} in 2025`),
+      count("Immediately hazardous", "C", "Class C"),
+      count("Rent-impairing", "impairing", "can allow a tenant to withhold rent"),
+      p.sites ? row("Parks", share(1), `${p.ok[1]} of ${p.n[1]} inspections acceptable`, p.n[0] ? `${share(0)} in 2025` : "none rated in 2025")
+        : row("Parks", "No data", "no rated inspections here", `${b}: ${pct(B[b].parks.share[1])}`),
+      el("h3", { className: "group", textContent: `Known only for all of ${b}` }),
+      ...["calls", "subway"].map((m) => row(LAYERS[m].short, LAYERS[m].fmt(LAYERS[m].value(b, 1)), LAYERS[m].fact, `${LAYERS[m].cfmt(LAYERS[m].change(b))} from 2025`)));
+  }
+
+  function hoodPicker(b) {
+    const pickOne = el("select", { id: "hood", onchange: (e) => e.target.value && selectZip(e.target.value) },
+      el("option", { value: "", textContent: "Choose one" }),
+      ...d3.sort(Object.keys(Z).filter((z) => Z[z].borough === b), zipName).map((z) => el("option", { value: z, textContent: `${zipName(z)} (${z})` })));
+    return el("div", { className: "chart" }, el("label", { htmlFor: "hood", className: "pick", textContent: "Neighborhoods" }), pickOne,
+      el("p", { className: "sub", textContent: "Or choose an outline on the map." }));
   }
 
   function drawBorough(side, b, score) {
@@ -257,7 +300,7 @@
       const h = B[b].housing;
       kids.push(el("p", { className: "sub after", textContent: `${int(h.total[1])} violations in 2026. ${pct(h.C[1] / h.total[1])} were immediately hazardous and ${pct(h.impairing[1] / h.total[1])} were rent-impairing, against ${pct(h.C[0] / h.total[0])} and ${pct(h.impairing[0] / h.total[0])} in 2025.` }),
         zipList(Object.keys(Z).filter((z) => Z[z].borough === b), "borough"));
-    }
+    } else kids.push(hoodPicker(b));
     side.replaceChildren(...kids);
   }
 
@@ -296,24 +339,33 @@
     $("views").style.display = state.layer === "overall" ? "none" : "";
     $("views").replaceChildren(...["0", "1", "change"].map((v) =>
       el("button", { type: "button", textContent: VIEWS[v], ariaPressed: String(v === state.view), onclick: () => { state.view = v; draw(); } })));
-    $("weights").replaceChildren(el("h3", { textContent: "How much does each matter to you?" }), ...MEASURES.map((m) =>
-      el("div", { className: "weight" }, el("span", { textContent: LAYERS[m].short }), (() => {
-        const seg = el("div", { className: "seg" }, ...LEVELS.map((t, i) => el("button", { type: "button", textContent: t, ariaPressed: String(state.weights[m] === i), onclick: () => { state.weights[m] = i; draw(); } })));
-        seg.setAttribute("role", "group"); seg.setAttribute("aria-label", LAYERS[m].short); return seg;
-      })())));
+  }
+
+  // Built once: redrawing a slider while it is being dragged would drop it.
+  function buildSliders() {
+    $("weights").replaceChildren(el("h3", { textContent: "How much does each matter to you?" }), ...MEASURES.map((m) => {
+      const id = `w-${m}`, shown = (v) => (v ? `${v} of 10` : "Off");
+      const out = el("output", { textContent: shown(state.weights[m]) });
+      out.htmlFor = id;
+      const input = el("input", { type: "range", id, min: 0, max: 10, step: 1, value: state.weights[m] });
+      const paint = () => { input.style.setProperty("--fill", `${input.value * 10}%`); input.setAttribute("aria-valuetext", shown(+input.value)); };
+      input.oninput = () => { state.weights[m] = +input.value; out.textContent = shown(+input.value); paint(); draw(); };
+      paint();
+      return el("div", { className: "weight" }, el("label", { htmlFor: id, textContent: LAYERS[m].short }), out, input);
+    }), el("div", { className: "ends" }, el("span", { textContent: "Not at all" }), el("span", { textContent: "A lot" })));
   }
 
   function draw() {
     // Rebuilding the buttons would drop keyboard focus, so put it back on the same control.
-    const spots = ["layers", "views", "weights", "side"].map($);
+    const spots = ["layers", "views", "side"].map($);
     const home = spots.find((s) => s.contains(document.activeElement));
     const at = home ? [...home.querySelectorAll("button")].indexOf(document.activeElement) : -1;
     const score = scores();
-    drawControls(); drawMap(score); drawSide(score); hideTip();
+    drawControls(); drawMap(score); place(); drawSide(score); hideTip();
     if (at >= 0) home.querySelectorAll("button")[at]?.focus({ preventScroll: true });
   }
-  function select(b) { state.selected = b; state.zip = null; draw(); }
-  function selectZip(z) { state.zip = z; if (z) state.selected = Z[z].borough; draw(); }
+  function select(b) { state.selected = b; state.zip = null; draw(); focusMap(); $("side").parentElement.scrollTop = 0; }
+  function selectZip(z) { state.zip = z; if (z) state.selected = Z[z].borough; draw(); focusMap(); $("side").parentElement.scrollTop = 0; }
 
   function drawHeat() {
     const types = Object.keys(B.Bronx.calls.types);
@@ -328,6 +380,11 @@
     $("heat").replaceChildren(el("thead", {}, el("tr", {}, el("td"), ...names.map((b) => el("th", { scope: "col", textContent: b })))), body);
   }
 
-  resize(); draw(); drawHeat();
+  function fadeSections() {
+    const seen = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("faded", !e.isIntersecting)), { rootMargin: "-14% 0px" });
+    document.querySelectorAll(".panel").forEach((p) => seen.observe(p));
+  }
+
+  buildSliders(); resize(); draw(); drawHeat(); fadeSections();
   new ResizeObserver(resize).observe($("map-wrap"));
 })();
