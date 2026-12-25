@@ -1,0 +1,2533 @@
+zip,year,type,n
+00083,2026,Noise - Street/Sidewalk,1
+10000,2026,Illegal Dumping,1
+10000,2026,Noise - Street/Sidewalk,24
+10000,2026,Sidewalk Condition,1
+10000,2026,Street Condition,33
+10001,2026,Air Quality,81
+10001,2026,Dirty Condition,261
+10001,2026,Illegal Dumping,136
+10001,2026,Indoor Air Quality,60
+10001,2026,Lead,57
+10001,2026,Noise,671
+10001,2026,Noise - Residential,1253
+10001,2026,Noise - Street/Sidewalk,573
+10001,2026,Noise - Vehicle,149
+10001,2026,Rodent,24
+10001,2026,Sidewalk Condition,126
+10001,2026,Street Condition,518
+10001,2026,Water Maintenance,129
+10002,2026,Air Quality,105
+10002,2026,Dirty Condition,387
+10002,2026,Illegal Dumping,241
+10002,2026,Indoor Air Quality,110
+10002,2026,Lead,104
+10002,2026,Noise,625
+10002,2026,Noise - Residential,3446
+10002,2026,Noise - Street/Sidewalk,1987
+10002,2026,Noise - Vehicle,452
+10002,2026,Rodent,174
+10002,2026,Sidewalk Condition,127
+10002,2026,Street Condition,695
+10002,2026,Water Maintenance,169
+10003,2026,Air Quality,121
+10003,2026,Dirty Condition,658
+10003,2026,Illegal Dumping,290
+10003,2026,Indoor Air Quality,119
+10003,2026,Lead,112
+10003,2026,Noise,968
+10003,2026,Noise - Residential,1655
+10003,2026,Noise - Street/Sidewalk,1006
+10003,2026,Noise - Vehicle,214
+10003,2026,Rodent,290
+10003,2026,Sidewalk Condition,179
+10003,2026,Street Condition,659
+10003,2026,Water Maintenance,104
+10004,2026,Air Quality,15
+10004,2026,Dirty Condition,30
+10004,2026,Illegal Dumping,17
+10004,2026,Indoor Air Quality,17
+10004,2026,Lead,11
+10004,2026,Noise,207
+10004,2026,Noise - Residential,323
+10004,2026,Noise - Street/Sidewalk,157
+10004,2026,Noise - Vehicle,37
+10004,2026,Rodent,24
+10004,2026,Sidewalk Condition,66
+10004,2026,Street Condition,246
+10004,2026,Water Maintenance,12
+10005,2026,Air Quality,25
+10005,2026,Dirty Condition,30
+10005,2026,Illegal Dumping,31
+10005,2026,Indoor Air Quality,10
+10005,2026,Lead,23
+10005,2026,Noise,314
+10005,2026,Noise - Residential,374
+10005,2026,Noise - Street/Sidewalk,76
+10005,2026,Noise - Vehicle,18
+10005,2026,Rodent,9
+10005,2026,Sidewalk Condition,63
+10005,2026,Street Condition,133
+10005,2026,Water Maintenance,16
+10006,2026,Air Quality,6
+10006,2026,Dirty Condition,29
+10006,2026,Illegal Dumping,11
+10006,2026,Indoor Air Quality,8
+10006,2026,Lead,12
+10006,2026,Noise,128
+10006,2026,Noise - Residential,76
+10006,2026,Noise - Street/Sidewalk,13
+10006,2026,Noise - Vehicle,13
+10006,2026,Rodent,1
+10006,2026,Sidewalk Condition,56
+10006,2026,Street Condition,110
+10006,2026,Water Maintenance,9
+10007,2026,Air Quality,11
+10007,2026,Dirty Condition,89
+10007,2026,Illegal Dumping,36
+10007,2026,Indoor Air Quality,6
+10007,2026,Lead,10
+10007,2026,Noise,238
+10007,2026,Noise - Residential,95
+10007,2026,Noise - Street/Sidewalk,109
+10007,2026,Noise - Vehicle,93
+10007,2026,Rodent,11
+10007,2026,Sidewalk Condition,84
+10007,2026,Street Condition,252
+10007,2026,Water Maintenance,8
+10009,2026,Air Quality,65
+10009,2026,Dirty Condition,451
+10009,2026,Illegal Dumping,176
+10009,2026,Indoor Air Quality,114
+10009,2026,Lead,131
+10009,2026,Noise,720
+10009,2026,Noise - Residential,3157
+10009,2026,Noise - Street/Sidewalk,1273
+10009,2026,Noise - Vehicle,168
+10009,2026,Rodent,272
+10009,2026,Sidewalk Condition,122
+10009,2026,Street Condition,289
+10009,2026,Water Maintenance,202
+10010,2026,Air Quality,53
+10010,2026,Dirty Condition,222
+10010,2026,Illegal Dumping,135
+10010,2026,Indoor Air Quality,47
+10010,2026,Lead,56
+10010,2026,Noise,509
+10010,2026,Noise - Residential,553
+10010,2026,Noise - Street/Sidewalk,317
+10010,2026,Noise - Vehicle,69
+10010,2026,Rodent,44
+10010,2026,Sidewalk Condition,68
+10010,2026,Street Condition,402
+10010,2026,Water Maintenance,70
+10011,2026,Air Quality,102
+10011,2026,Dirty Condition,638
+10011,2026,Illegal Dumping,360
+10011,2026,Indoor Air Quality,70
+10011,2026,Lead,145
+10011,2026,Noise,780
+10011,2026,Noise - Residential,1364
+10011,2026,Noise - Street/Sidewalk,613
+10011,2026,Noise - Vehicle,273
+10011,2026,Rodent,119
+10011,2026,Sidewalk Condition,186
+10011,2026,Street Condition,726
+10011,2026,Water Maintenance,81
+10012,2026,Air Quality,83
+10012,2026,Dirty Condition,279
+10012,2026,Illegal Dumping,159
+10012,2026,Indoor Air Quality,43
+10012,2026,Lead,61
+10012,2026,Noise,389
+10012,2026,Noise - Residential,638
+10012,2026,Noise - Street/Sidewalk,1148
+10012,2026,Noise - Vehicle,239
+10012,2026,Rodent,75
+10012,2026,Sidewalk Condition,136
+10012,2026,Street Condition,426
+10012,2026,Water Maintenance,32
+10013,2026,Air Quality,86
+10013,2026,Dirty Condition,359
+10013,2026,Illegal Dumping,187
+10013,2026,Indoor Air Quality,27
+10013,2026,Lead,65
+10013,2026,Noise,537
+10013,2026,Noise - Residential,756
+10013,2026,Noise - Street/Sidewalk,1140
+10013,2026,Noise - Vehicle,164
+10013,2026,Rodent,66
+10013,2026,Sidewalk Condition,125
+10013,2026,Street Condition,598
+10013,2026,Water Maintenance,71
+10014,2026,Air Quality,110
+10014,2026,Dirty Condition,260
+10014,2026,Illegal Dumping,109
+10014,2026,Indoor Air Quality,60
+10014,2026,Lead,92
+10014,2026,Noise,663
+10014,2026,Noise - Residential,957
+10014,2026,Noise - Street/Sidewalk,510
+10014,2026,Noise - Vehicle,168
+10014,2026,Rodent,139
+10014,2026,Sidewalk Condition,128
+10014,2026,Street Condition,560
+10014,2026,Water Maintenance,53
+10016,2026,Air Quality,123
+10016,2026,Dirty Condition,401
+10016,2026,Illegal Dumping,194
+10016,2026,Indoor Air Quality,116
+10016,2026,Lead,116
+10016,2026,Noise,787
+10016,2026,Noise - Residential,3084
+10016,2026,Noise - Street/Sidewalk,633
+10016,2026,Noise - Vehicle,335
+10016,2026,Rodent,73
+10016,2026,Sidewalk Condition,134
+10016,2026,Street Condition,854
+10016,2026,Water Maintenance,191
+10017,2026,Air Quality,44
+10017,2026,Dirty Condition,132
+10017,2026,Illegal Dumping,50
+10017,2026,Indoor Air Quality,21
+10017,2026,Lead,43
+10017,2026,Noise,521
+10017,2026,Noise - Residential,172
+10017,2026,Noise - Street/Sidewalk,308
+10017,2026,Noise - Vehicle,70
+10017,2026,Rodent,18
+10017,2026,Sidewalk Condition,56
+10017,2026,Street Condition,374
+10017,2026,Water Maintenance,61
+10018,2026,Air Quality,81
+10018,2026,Dirty Condition,152
+10018,2026,Illegal Dumping,72
+10018,2026,Indoor Air Quality,33
+10018,2026,Lead,19
+10018,2026,Noise,598
+10018,2026,Noise - Residential,270
+10018,2026,Noise - Street/Sidewalk,262
+10018,2026,Noise - Vehicle,54
+10018,2026,Rodent,25
+10018,2026,Sidewalk Condition,69
+10018,2026,Street Condition,226
+10018,2026,Water Maintenance,52
+10019,2026,Air Quality,139
+10019,2026,Dirty Condition,594
+10019,2026,Illegal Dumping,162
+10019,2026,Indoor Air Quality,92
+10019,2026,Lead,109
+10019,2026,Noise,863
+10019,2026,Noise - Residential,1063
+10019,2026,Noise - Street/Sidewalk,1170
+10019,2026,Noise - Vehicle,646
+10019,2026,Rodent,121
+10019,2026,Sidewalk Condition,152
+10019,2026,Street Condition,663
+10019,2026,Water Maintenance,85
+10020,2026,Air Quality,4
+10020,2026,Lead,1
+10020,2026,Noise,3
+10020,2026,Noise - Residential,2
+10020,2026,Noise - Street/Sidewalk,4
+10020,2026,Noise - Vehicle,2
+10020,2026,Sidewalk Condition,6
+10020,2026,Street Condition,17
+10020,2026,Water Maintenance,1
+10021,2026,Air Quality,47
+10021,2026,Dirty Condition,144
+10021,2026,Illegal Dumping,63
+10021,2026,Indoor Air Quality,29
+10021,2026,Lead,84
+10021,2026,Noise,535
+10021,2026,Noise - Residential,406
+10021,2026,Noise - Street/Sidewalk,209
+10021,2026,Noise - Vehicle,263
+10021,2026,Rodent,85
+10021,2026,Sidewalk Condition,154
+10021,2026,Street Condition,406
+10021,2026,Water Maintenance,50
+10022,2026,Air Quality,58
+10022,2026,Dirty Condition,184
+10022,2026,Illegal Dumping,88
+10022,2026,Indoor Air Quality,30
+10022,2026,Lead,70
+10022,2026,Noise,833
+10022,2026,Noise - Residential,481
+10022,2026,Noise - Street/Sidewalk,190
+10022,2026,Noise - Vehicle,93
+10022,2026,Rodent,77
+10022,2026,Sidewalk Condition,133
+10022,2026,Street Condition,742
+10022,2026,Water Maintenance,61
+10023,2026,Air Quality,134
+10023,2026,Dirty Condition,289
+10023,2026,Illegal Dumping,86
+10023,2026,Indoor Air Quality,107
+10023,2026,Lead,140
+10023,2026,Noise,575
+10023,2026,Noise - Residential,895
+10023,2026,Noise - Street/Sidewalk,533
+10023,2026,Noise - Vehicle,175
+10023,2026,Rodent,197
+10023,2026,Sidewalk Condition,123
+10023,2026,Street Condition,773
+10023,2026,Water Maintenance,61
+10024,2026,Air Quality,120
+10024,2026,Dirty Condition,348
+10024,2026,Illegal Dumping,93
+10024,2026,Indoor Air Quality,81
+10024,2026,Lead,146
+10024,2026,Noise,692
+10024,2026,Noise - Residential,902
+10024,2026,Noise - Street/Sidewalk,474
+10024,2026,Noise - Vehicle,288
+10024,2026,Rodent,409
+10024,2026,Sidewalk Condition,181
+10024,2026,Street Condition,580
+10024,2026,Water Maintenance,92
+10025,2026,Air Quality,163
+10025,2026,Dirty Condition,464
+10025,2026,Illegal Dumping,148
+10025,2026,Indoor Air Quality,101
+10025,2026,Lead,204
+10025,2026,Noise,996
+10025,2026,Noise - Residential,2453
+10025,2026,Noise - Street/Sidewalk,1698
+10025,2026,Noise - Vehicle,360
+10025,2026,Rodent,369
+10025,2026,Sidewalk Condition,171
+10025,2026,Street Condition,722
+10025,2026,Water Maintenance,130
+10026,2026,Air Quality,43
+10026,2026,Dirty Condition,486
+10026,2026,Illegal Dumping,114
+10026,2026,Indoor Air Quality,75
+10026,2026,Lead,62
+10026,2026,Noise,361
+10026,2026,Noise - Residential,2008
+10026,2026,Noise - Street/Sidewalk,2552
+10026,2026,Noise - Vehicle,223
+10026,2026,Rodent,332
+10026,2026,Sidewalk Condition,85
+10026,2026,Street Condition,241
+10026,2026,Water Maintenance,163
+10027,2026,Air Quality,49
+10027,2026,Dirty Condition,614
+10027,2026,Illegal Dumping,214
+10027,2026,Indoor Air Quality,107
+10027,2026,Lead,100
+10027,2026,Noise,487
+10027,2026,Noise - Residential,2800
+10027,2026,Noise - Street/Sidewalk,1912
+10027,2026,Noise - Vehicle,249
+10027,2026,Rodent,472
+10027,2026,Sidewalk Condition,184
+10027,2026,Street Condition,523
+10027,2026,Water Maintenance,121
+10028,2026,Air Quality,90
+10028,2026,Dirty Condition,177
+10028,2026,Illegal Dumping,68
+10028,2026,Indoor Air Quality,62
+10028,2026,Lead,118
+10028,2026,Noise,636
+10028,2026,Noise - Residential,536
+10028,2026,Noise - Street/Sidewalk,249
+10028,2026,Noise - Vehicle,123
+10028,2026,Rodent,200
+10028,2026,Sidewalk Condition,103
+10028,2026,Street Condition,311
+10028,2026,Water Maintenance,34
+10029,2026,Air Quality,48
+10029,2026,Dirty Condition,456
+10029,2026,Illegal Dumping,126
+10029,2026,Indoor Air Quality,122
+10029,2026,Lead,81
+10029,2026,Noise,771
+10029,2026,Noise - Residential,4419
+10029,2026,Noise - Street/Sidewalk,2452
+10029,2026,Noise - Vehicle,211
+10029,2026,Rodent,292
+10029,2026,Sidewalk Condition,138
+10029,2026,Street Condition,480
+10029,2026,Water Maintenance,296
+10030,2026,Air Quality,21
+10030,2026,Dirty Condition,373
+10030,2026,Illegal Dumping,115
+10030,2026,Indoor Air Quality,81
+10030,2026,Lead,22
+10030,2026,Noise,193
+10030,2026,Noise - Residential,2129
+10030,2026,Noise - Street/Sidewalk,1291
+10030,2026,Noise - Vehicle,80
+10030,2026,Rodent,293
+10030,2026,Sidewalk Condition,73
+10030,2026,Street Condition,96
+10030,2026,Water Maintenance,43
+10031,2026,Air Quality,45
+10031,2026,Dirty Condition,332
+10031,2026,Illegal Dumping,115
+10031,2026,Indoor Air Quality,82
+10031,2026,Lead,67
+10031,2026,Noise,468
+10031,2026,Noise - Residential,4040
+10031,2026,Noise - Street/Sidewalk,4052
+10031,2026,Noise - Vehicle,368
+10031,2026,Rodent,261
+10031,2026,Sidewalk Condition,82
+10031,2026,Street Condition,396
+10031,2026,Water Maintenance,235
+10032,2026,Air Quality,41
+10032,2026,Dirty Condition,406
+10032,2026,Illegal Dumping,101
+10032,2026,Indoor Air Quality,62
+10032,2026,Lead,50
+10032,2026,Noise,389
+10032,2026,Noise - Residential,2194
+10032,2026,Noise - Street/Sidewalk,6211
+10032,2026,Noise - Vehicle,643
+10032,2026,Rodent,213
+10032,2026,Sidewalk Condition,80
+10032,2026,Street Condition,298
+10032,2026,Water Maintenance,249
+10033,2026,Air Quality,78
+10033,2026,Dirty Condition,465
+10033,2026,Illegal Dumping,132
+10033,2026,Indoor Air Quality,72
+10033,2026,Lead,67
+10033,2026,Noise,313
+10033,2026,Noise - Residential,2800
+10033,2026,Noise - Street/Sidewalk,3827
+10033,2026,Noise - Vehicle,395
+10033,2026,Rodent,179
+10033,2026,Sidewalk Condition,86
+10033,2026,Street Condition,519
+10033,2026,Water Maintenance,329
+10034,2026,Air Quality,60
+10034,2026,Dirty Condition,253
+10034,2026,Illegal Dumping,83
+10034,2026,Indoor Air Quality,124
+10034,2026,Lead,40
+10034,2026,Noise,374
+10034,2026,Noise - Residential,2135
+10034,2026,Noise - Street/Sidewalk,3385
+10034,2026,Noise - Vehicle,906
+10034,2026,Rodent,159
+10034,2026,Sidewalk Condition,77
+10034,2026,Street Condition,379
+10034,2026,Water Maintenance,284
+10035,2026,Air Quality,50
+10035,2026,Dirty Condition,360
+10035,2026,Illegal Dumping,91
+10035,2026,Indoor Air Quality,83
+10035,2026,Lead,22
+10035,2026,Noise,427
+10035,2026,Noise - Residential,1158
+10035,2026,Noise - Street/Sidewalk,1173
+10035,2026,Noise - Vehicle,289
+10035,2026,Rodent,129
+10035,2026,Sidewalk Condition,99
+10035,2026,Street Condition,463
+10035,2026,Water Maintenance,84
+10036,2026,Air Quality,1702
+10036,2026,Dirty Condition,390
+10036,2026,Illegal Dumping,161
+10036,2026,Indoor Air Quality,131
+10036,2026,Lead,77
+10036,2026,Noise,559
+10036,2026,Noise - Residential,1016
+10036,2026,Noise - Street/Sidewalk,649
+10036,2026,Noise - Vehicle,208
+10036,2026,Rodent,78
+10036,2026,Sidewalk Condition,112
+10036,2026,Street Condition,478
+10036,2026,Water Maintenance,91
+10037,2026,Air Quality,7
+10037,2026,Dirty Condition,223
+10037,2026,Illegal Dumping,113
+10037,2026,Indoor Air Quality,52
+10037,2026,Lead,20
+10037,2026,Noise,203
+10037,2026,Noise - Residential,705
+10037,2026,Noise - Street/Sidewalk,454
+10037,2026,Noise - Vehicle,75
+10037,2026,Rodent,61
+10037,2026,Sidewalk Condition,26
+10037,2026,Street Condition,93
+10037,2026,Water Maintenance,42
+10038,2026,Air Quality,31
+10038,2026,Dirty Condition,93
+10038,2026,Illegal Dumping,85
+10038,2026,Indoor Air Quality,26
+10038,2026,Lead,31
+10038,2026,Noise,204
+10038,2026,Noise - Residential,370
+10038,2026,Noise - Street/Sidewalk,316
+10038,2026,Noise - Vehicle,58
+10038,2026,Rodent,28
+10038,2026,Sidewalk Condition,118
+10038,2026,Street Condition,278
+10038,2026,Water Maintenance,23
+10039,2026,Air Quality,16
+10039,2026,Dirty Condition,247
+10039,2026,Illegal Dumping,46
+10039,2026,Indoor Air Quality,71
+10039,2026,Lead,14
+10039,2026,Noise,173
+10039,2026,Noise - Residential,2672
+10039,2026,Noise - Street/Sidewalk,805
+10039,2026,Noise - Vehicle,88
+10039,2026,Rodent,163
+10039,2026,Sidewalk Condition,24
+10039,2026,Street Condition,91
+10039,2026,Water Maintenance,72
+10040,2026,Air Quality,64
+10040,2026,Dirty Condition,375
+10040,2026,Illegal Dumping,64
+10040,2026,Indoor Air Quality,66
+10040,2026,Lead,48
+10040,2026,Noise,227
+10040,2026,Noise - Residential,2402
+10040,2026,Noise - Street/Sidewalk,3153
+10040,2026,Noise - Vehicle,508
+10040,2026,Rodent,119
+10040,2026,Sidewalk Condition,40
+10040,2026,Street Condition,142
+10040,2026,Water Maintenance,157
+10041,2026,Indoor Air Quality,2
+10041,2026,Noise,2
+10041,2026,Noise - Street/Sidewalk,1
+10041,2026,Sidewalk Condition,3
+10041,2026,Street Condition,7
+10041,2026,Water Maintenance,1
+10044,2026,Air Quality,3
+10044,2026,Dirty Condition,5
+10044,2026,Indoor Air Quality,70
+10044,2026,Lead,13
+10044,2026,Noise,29
+10044,2026,Noise - Residential,80
+10044,2026,Noise - Street/Sidewalk,16
+10044,2026,Noise - Vehicle,4
+10044,2026,Rodent,2
+10044,2026,Sidewalk Condition,1
+10044,2026,Street Condition,2
+10044,2026,Water Maintenance,5
+10045,2026,Noise,2
+10045,2026,Street Condition,3
+10048,2026,Dirty Condition,1
+10055,2026,Sidewalk Condition,1
+10065,2026,Air Quality,47
+10065,2026,Dirty Condition,295
+10065,2026,Illegal Dumping,75
+10065,2026,Indoor Air Quality,34
+10065,2026,Lead,72
+10065,2026,Noise,365
+10065,2026,Noise - Residential,364
+10065,2026,Noise - Street/Sidewalk,231
+10065,2026,Noise - Vehicle,270
+10065,2026,Rodent,69
+10065,2026,Sidewalk Condition,126
+10065,2026,Street Condition,620
+10065,2026,Water Maintenance,63
+10069,2026,Air Quality,7
+10069,2026,Dirty Condition,7
+10069,2026,Illegal Dumping,5
+10069,2026,Indoor Air Quality,6
+10069,2026,Lead,3
+10069,2026,Noise,8
+10069,2026,Noise - Residential,43
+10069,2026,Noise - Street/Sidewalk,5
+10069,2026,Noise - Vehicle,3
+10069,2026,Rodent,6
+10069,2026,Sidewalk Condition,3
+10069,2026,Street Condition,21
+10069,2026,Water Maintenance,2
+10075,2026,Air Quality,36
+10075,2026,Dirty Condition,104
+10075,2026,Illegal Dumping,34
+10075,2026,Indoor Air Quality,19
+10075,2026,Lead,48
+10075,2026,Noise,362
+10075,2026,Noise - Residential,281
+10075,2026,Noise - Street/Sidewalk,126
+10075,2026,Noise - Vehicle,73
+10075,2026,Rodent,102
+10075,2026,Sidewalk Condition,76
+10075,2026,Street Condition,334
+10075,2026,Water Maintenance,30
+10103,2026,Air Quality,1
+10103,2026,Dirty Condition,2
+10103,2026,Illegal Dumping,1
+10103,2026,Noise - Street/Sidewalk,1
+10103,2026,Street Condition,2
+10103,2026,Water Maintenance,5
+10105,2026,Dirty Condition,1
+10105,2026,Indoor Air Quality,1
+10105,2026,Noise,6
+10105,2026,Noise - Street/Sidewalk,1
+10105,2026,Rodent,1
+10105,2026,Street Condition,4
+10106,2026,Noise,2
+10106,2026,Noise - Vehicle,1
+10106,2026,Street Condition,2
+10107,2026,Dirty Condition,1
+10107,2026,Noise - Street/Sidewalk,1
+10110,2026,Air Quality,1
+10110,2026,Noise - Residential,2
+10110,2026,Noise - Street/Sidewalk,2
+10110,2026,Sidewalk Condition,1
+10110,2026,Street Condition,1
+10111,2026,Noise - Street/Sidewalk,1
+10112,2026,Illegal Dumping,1
+10112,2026,Noise - Residential,2
+10112,2026,Noise - Street/Sidewalk,4
+10112,2026,Street Condition,1
+10115,2026,Illegal Dumping,1
+10115,2026,Noise - Street/Sidewalk,1
+10115,2026,Noise - Vehicle,1
+10118,2026,Air Quality,1
+10118,2026,Noise - Residential,2
+10118,2026,Noise - Street/Sidewalk,21
+10118,2026,Noise - Vehicle,3
+10118,2026,Sidewalk Condition,1
+10118,2026,Street Condition,1
+10118,2026,Water Maintenance,3
+10119,2026,Indoor Air Quality,1
+10119,2026,Noise,1
+10119,2026,Noise - Residential,1
+10119,2026,Noise - Street/Sidewalk,1
+10119,2026,Rodent,1
+10119,2026,Sidewalk Condition,1
+10119,2026,Street Condition,1
+10120,2026,Dirty Condition,1
+10120,2026,Indoor Air Quality,1
+10120,2026,Noise - Street/Sidewalk,3
+10120,2026,Water Maintenance,2
+10121,2026,Noise - Residential,2
+10121,2026,Noise - Street/Sidewalk,11
+10121,2026,Noise - Vehicle,2
+10121,2026,Street Condition,4
+10123,2026,Dirty Condition,1
+10123,2026,Illegal Dumping,1
+10123,2026,Noise - Street/Sidewalk,1
+10123,2026,Sidewalk Condition,2
+10128,2026,Air Quality,57
+10128,2026,Dirty Condition,187
+10128,2026,Illegal Dumping,44
+10128,2026,Indoor Air Quality,62
+10128,2026,Lead,148
+10128,2026,Noise,418
+10128,2026,Noise - Residential,1179
+10128,2026,Noise - Street/Sidewalk,324
+10128,2026,Noise - Vehicle,110
+10128,2026,Rodent,226
+10128,2026,Sidewalk Condition,134
+10128,2026,Street Condition,538
+10128,2026,Water Maintenance,55
+10151,2026,Air Quality,1
+10151,2026,Noise,1
+10151,2026,Sidewalk Condition,2
+10152,2026,Illegal Dumping,1
+10152,2026,Noise - Residential,1
+10152,2026,Noise - Street/Sidewalk,2
+10152,2026,Rodent,1
+10152,2026,Water Maintenance,2
+10153,2026,Noise,1
+10153,2026,Noise - Street/Sidewalk,4
+10154,2026,Dirty Condition,2
+10154,2026,Illegal Dumping,3
+10154,2026,Noise - Residential,4
+10154,2026,Noise - Street/Sidewalk,6
+10154,2026,Rodent,1
+10154,2026,Sidewalk Condition,5
+10154,2026,Street Condition,1
+10154,2026,Water Maintenance,3
+10155,2026,Noise,1
+10155,2026,Noise - Street/Sidewalk,1
+10158,2026,Noise,2
+10158,2026,Sidewalk Condition,2
+10162,2026,Air Quality,2
+10162,2026,Noise,16
+10162,2026,Noise - Street/Sidewalk,3
+10162,2026,Noise - Vehicle,2
+10162,2026,Rodent,1
+10162,2026,Street Condition,2
+10165,2026,Illegal Dumping,1
+10165,2026,Noise - Residential,1
+10165,2026,Noise - Street/Sidewalk,3
+10165,2026,Street Condition,1
+10166,2026,Noise - Residential,1
+10166,2026,Street Condition,3
+10167,2026,Street Condition,1
+10168,2026,Air Quality,1
+10168,2026,Noise - Street/Sidewalk,1
+10168,2026,Street Condition,1
+10169,2026,Noise,2
+10169,2026,Noise - Residential,2
+10169,2026,Noise - Vehicle,2
+10169,2026,Sidewalk Condition,1
+10169,2026,Street Condition,5
+10169,2026,Water Maintenance,16
+10170,2026,Dirty Condition,3
+10170,2026,Noise - Residential,1
+10170,2026,Street Condition,7
+10171,2026,Air Quality,1
+10171,2026,Sidewalk Condition,1
+10172,2026,Noise,2
+10172,2026,Street Condition,2
+10173,2026,Noise - Street/Sidewalk,1
+10173,2026,Sidewalk Condition,1
+10173,2026,Street Condition,3
+10174,2026,Dirty Condition,1
+10174,2026,Noise - Residential,1
+10174,2026,Street Condition,1
+10177,2026,Indoor Air Quality,1
+10177,2026,Noise,1
+10177,2026,Sidewalk Condition,1
+10177,2026,Street Condition,2
+10178,2026,Street Condition,1
+10179,2026,Noise,4
+10179,2026,Noise - Street/Sidewalk,1
+10271,2026,Illegal Dumping,1
+10271,2026,Street Condition,7
+10275,2026,Water Maintenance,2
+10278,2026,Indoor Air Quality,1
+10278,2026,Noise,7
+10278,2026,Sidewalk Condition,6
+10278,2026,Street Condition,8
+10279,2026,Dirty Condition,3
+10279,2026,Noise - Residential,1
+10279,2026,Noise - Street/Sidewalk,24
+10279,2026,Noise - Vehicle,6
+10279,2026,Sidewalk Condition,1
+10279,2026,Street Condition,1
+10280,2026,Air Quality,13
+10280,2026,Dirty Condition,2
+10280,2026,Illegal Dumping,6
+10280,2026,Indoor Air Quality,7
+10280,2026,Lead,10
+10280,2026,Noise,199
+10280,2026,Noise - Residential,24
+10280,2026,Noise - Street/Sidewalk,30
+10280,2026,Noise - Vehicle,14
+10280,2026,Rodent,5
+10280,2026,Sidewalk Condition,12
+10280,2026,Street Condition,12
+10280,2026,Water Maintenance,7
+10281,2026,Air Quality,2
+10281,2026,Dirty Condition,1
+10281,2026,Illegal Dumping,1
+10281,2026,Indoor Air Quality,1
+10281,2026,Noise,9
+10281,2026,Noise - Street/Sidewalk,3
+10281,2026,Sidewalk Condition,3
+10281,2026,Street Condition,2
+10282,2026,Air Quality,6
+10282,2026,Dirty Condition,6
+10282,2026,Illegal Dumping,2
+10282,2026,Indoor Air Quality,4
+10282,2026,Lead,4
+10282,2026,Noise,74
+10282,2026,Noise - Residential,5
+10282,2026,Noise - Street/Sidewalk,12
+10282,2026,Noise - Vehicle,4
+10282,2026,Sidewalk Condition,7
+10282,2026,Street Condition,11
+10301,2026,Air Quality,27
+10301,2026,Dirty Condition,301
+10301,2026,Illegal Dumping,164
+10301,2026,Indoor Air Quality,48
+10301,2026,Lead,64
+10301,2026,Noise,233
+10301,2026,Noise - Residential,1507
+10301,2026,Noise - Street/Sidewalk,1255
+10301,2026,Noise - Vehicle,106
+10301,2026,Rodent,59
+10301,2026,Sidewalk Condition,144
+10301,2026,Street Condition,683
+10301,2026,Water Maintenance,171
+10302,2026,Air Quality,12
+10302,2026,Dirty Condition,199
+10302,2026,Illegal Dumping,103
+10302,2026,Indoor Air Quality,15
+10302,2026,Lead,21
+10302,2026,Noise,57
+10302,2026,Noise - Residential,554
+10302,2026,Noise - Street/Sidewalk,83
+10302,2026,Noise - Vehicle,21
+10302,2026,Rodent,66
+10302,2026,Sidewalk Condition,75
+10302,2026,Street Condition,262
+10302,2026,Water Maintenance,58
+10303,2026,Air Quality,15
+10303,2026,Dirty Condition,148
+10303,2026,Illegal Dumping,164
+10303,2026,Indoor Air Quality,14
+10303,2026,Lead,19
+10303,2026,Noise,72
+10303,2026,Noise - Residential,865
+10303,2026,Noise - Street/Sidewalk,133
+10303,2026,Noise - Vehicle,41
+10303,2026,Rodent,60
+10303,2026,Sidewalk Condition,41
+10303,2026,Street Condition,308
+10303,2026,Water Maintenance,71
+10304,2026,Air Quality,16
+10304,2026,Dirty Condition,263
+10304,2026,Illegal Dumping,220
+10304,2026,Indoor Air Quality,33
+10304,2026,Lead,44
+10304,2026,Noise,124
+10304,2026,Noise - Residential,1269
+10304,2026,Noise - Street/Sidewalk,269
+10304,2026,Noise - Vehicle,111
+10304,2026,Rodent,71
+10304,2026,Sidewalk Condition,84
+10304,2026,Street Condition,863
+10304,2026,Water Maintenance,124
+10305,2026,Air Quality,37
+10305,2026,Dirty Condition,264
+10305,2026,Illegal Dumping,154
+10305,2026,Indoor Air Quality,27
+10305,2026,Lead,27
+10305,2026,Noise,168
+10305,2026,Noise - Residential,1035
+10305,2026,Noise - Street/Sidewalk,93
+10305,2026,Noise - Vehicle,60
+10305,2026,Rodent,100
+10305,2026,Sidewalk Condition,138
+10305,2026,Street Condition,588
+10305,2026,Water Maintenance,104
+10306,2026,Air Quality,110
+10306,2026,Dirty Condition,306
+10306,2026,Illegal Dumping,188
+10306,2026,Indoor Air Quality,15
+10306,2026,Lead,54
+10306,2026,Noise,266
+10306,2026,Noise - Residential,1801
+10306,2026,Noise - Street/Sidewalk,183
+10306,2026,Noise - Vehicle,138
+10306,2026,Rodent,155
+10306,2026,Sidewalk Condition,192
+10306,2026,Street Condition,1761
+10306,2026,Water Maintenance,229
+10307,2026,Air Quality,12
+10307,2026,Dirty Condition,62
+10307,2026,Illegal Dumping,37
+10307,2026,Indoor Air Quality,13
+10307,2026,Lead,13
+10307,2026,Noise,140
+10307,2026,Noise - Residential,336
+10307,2026,Noise - Street/Sidewalk,104
+10307,2026,Noise - Vehicle,15
+10307,2026,Rodent,14
+10307,2026,Sidewalk Condition,22
+10307,2026,Street Condition,226
+10307,2026,Water Maintenance,63
+10308,2026,Air Quality,21
+10308,2026,Dirty Condition,129
+10308,2026,Illegal Dumping,56
+10308,2026,Indoor Air Quality,10
+10308,2026,Lead,25
+10308,2026,Noise,69
+10308,2026,Noise - Residential,289
+10308,2026,Noise - Street/Sidewalk,47
+10308,2026,Noise - Vehicle,27
+10308,2026,Rodent,81
+10308,2026,Sidewalk Condition,111
+10308,2026,Street Condition,571
+10308,2026,Water Maintenance,124
+10309,2026,Air Quality,16
+10309,2026,Dirty Condition,358
+10309,2026,Illegal Dumping,212
+10309,2026,Indoor Air Quality,9
+10309,2026,Lead,9
+10309,2026,Noise,117
+10309,2026,Noise - Residential,470
+10309,2026,Noise - Street/Sidewalk,98
+10309,2026,Noise - Vehicle,23
+10309,2026,Rodent,35
+10309,2026,Sidewalk Condition,84
+10309,2026,Street Condition,835
+10309,2026,Water Maintenance,115
+10310,2026,Air Quality,16
+10310,2026,Dirty Condition,167
+10310,2026,Illegal Dumping,76
+10310,2026,Indoor Air Quality,15
+10310,2026,Lead,46
+10310,2026,Noise,121
+10310,2026,Noise - Residential,591
+10310,2026,Noise - Street/Sidewalk,83
+10310,2026,Noise - Vehicle,27
+10310,2026,Rodent,97
+10310,2026,Sidewalk Condition,91
+10310,2026,Street Condition,288
+10310,2026,Water Maintenance,107
+10312,2026,Air Quality,16
+10312,2026,Dirty Condition,689
+10312,2026,Illegal Dumping,253
+10312,2026,Indoor Air Quality,21
+10312,2026,Lead,31
+10312,2026,Noise,143
+10312,2026,Noise - Residential,556
+10312,2026,Noise - Street/Sidewalk,148
+10312,2026,Noise - Vehicle,65
+10312,2026,Rodent,129
+10312,2026,Sidewalk Condition,225
+10312,2026,Street Condition,1464
+10312,2026,Water Maintenance,195
+10314,2026,Air Quality,92
+10314,2026,Dirty Condition,618
+10314,2026,Illegal Dumping,372
+10314,2026,Indoor Air Quality,34
+10314,2026,Lead,60
+10314,2026,Noise,272
+10314,2026,Noise - Residential,1179
+10314,2026,Noise - Street/Sidewalk,398
+10314,2026,Noise - Vehicle,302
+10314,2026,Rodent,157
+10314,2026,Sidewalk Condition,336
+10314,2026,Street Condition,1723
+10314,2026,Water Maintenance,438
+10451,2026,Air Quality,70
+10451,2026,Dirty Condition,656
+10451,2026,Illegal Dumping,185
+10451,2026,Indoor Air Quality,68
+10451,2026,Lead,36
+10451,2026,Noise,286
+10451,2026,Noise - Residential,4787
+10451,2026,Noise - Street/Sidewalk,1684
+10451,2026,Noise - Vehicle,349
+10451,2026,Rodent,122
+10451,2026,Sidewalk Condition,78
+10451,2026,Street Condition,513
+10451,2026,Water Maintenance,195
+10452,2026,Air Quality,26
+10452,2026,Dirty Condition,1236
+10452,2026,Illegal Dumping,326
+10452,2026,Indoor Air Quality,155
+10452,2026,Lead,26
+10452,2026,Noise,243
+10452,2026,Noise - Residential,4612
+10452,2026,Noise - Street/Sidewalk,5419
+10452,2026,Noise - Vehicle,816
+10452,2026,Rodent,436
+10452,2026,Sidewalk Condition,83
+10452,2026,Street Condition,549
+10452,2026,Water Maintenance,233
+10453,2026,Air Quality,30
+10453,2026,Dirty Condition,492
+10453,2026,Illegal Dumping,422
+10453,2026,Indoor Air Quality,111
+10453,2026,Lead,37
+10453,2026,Noise,214
+10453,2026,Noise - Residential,4922
+10453,2026,Noise - Street/Sidewalk,7190
+10453,2026,Noise - Vehicle,810
+10453,2026,Rodent,184
+10453,2026,Sidewalk Condition,80
+10453,2026,Street Condition,483
+10453,2026,Water Maintenance,287
+10454,2026,Air Quality,9
+10454,2026,Dirty Condition,262
+10454,2026,Illegal Dumping,154
+10454,2026,Indoor Air Quality,50
+10454,2026,Lead,16
+10454,2026,Noise,103
+10454,2026,Noise - Residential,1814
+10454,2026,Noise - Street/Sidewalk,1479
+10454,2026,Noise - Vehicle,229
+10454,2026,Rodent,100
+10454,2026,Sidewalk Condition,54
+10454,2026,Street Condition,235
+10454,2026,Water Maintenance,143
+10455,2026,Air Quality,14
+10455,2026,Dirty Condition,363
+10455,2026,Illegal Dumping,156
+10455,2026,Indoor Air Quality,52
+10455,2026,Lead,19
+10455,2026,Noise,104
+10455,2026,Noise - Residential,3577
+10455,2026,Noise - Street/Sidewalk,1365
+10455,2026,Noise - Vehicle,278
+10455,2026,Rodent,135
+10455,2026,Sidewalk Condition,88
+10455,2026,Street Condition,230
+10455,2026,Water Maintenance,145
+10456,2026,Air Quality,20
+10456,2026,Dirty Condition,462
+10456,2026,Illegal Dumping,313
+10456,2026,Indoor Air Quality,97
+10456,2026,Lead,33
+10456,2026,Noise,293
+10456,2026,Noise - Residential,10136
+10456,2026,Noise - Street/Sidewalk,3864
+10456,2026,Noise - Vehicle,732
+10456,2026,Rodent,167
+10456,2026,Sidewalk Condition,80
+10456,2026,Street Condition,417
+10456,2026,Water Maintenance,210
+10457,2026,Air Quality,41
+10457,2026,Dirty Condition,680
+10457,2026,Illegal Dumping,392
+10457,2026,Indoor Air Quality,136
+10457,2026,Lead,22
+10457,2026,Noise,235
+10457,2026,Noise - Residential,6175
+10457,2026,Noise - Street/Sidewalk,4407
+10457,2026,Noise - Vehicle,674
+10457,2026,Rodent,172
+10457,2026,Sidewalk Condition,76
+10457,2026,Street Condition,389
+10457,2026,Water Maintenance,229
+10458,2026,Air Quality,39
+10458,2026,Dirty Condition,438
+10458,2026,Illegal Dumping,420
+10458,2026,Indoor Air Quality,125
+10458,2026,Lead,28
+10458,2026,Noise,304
+10458,2026,Noise - Residential,5309
+10458,2026,Noise - Street/Sidewalk,3978
+10458,2026,Noise - Vehicle,536
+10458,2026,Rodent,198
+10458,2026,Sidewalk Condition,116
+10458,2026,Street Condition,524
+10458,2026,Water Maintenance,325
+10459,2026,Air Quality,34
+10459,2026,Dirty Condition,291
+10459,2026,Illegal Dumping,181
+10459,2026,Indoor Air Quality,84
+10459,2026,Lead,17
+10459,2026,Noise,253
+10459,2026,Noise - Residential,3023
+10459,2026,Noise - Street/Sidewalk,1730
+10459,2026,Noise - Vehicle,212
+10459,2026,Rodent,114
+10459,2026,Sidewalk Condition,68
+10459,2026,Street Condition,252
+10459,2026,Water Maintenance,160
+10460,2026,Air Quality,20
+10460,2026,Dirty Condition,687
+10460,2026,Illegal Dumping,231
+10460,2026,Indoor Air Quality,64
+10460,2026,Lead,33
+10460,2026,Noise,216
+10460,2026,Noise - Residential,3730
+10460,2026,Noise - Street/Sidewalk,3130
+10460,2026,Noise - Vehicle,451
+10460,2026,Rodent,115
+10460,2026,Sidewalk Condition,112
+10460,2026,Street Condition,560
+10460,2026,Water Maintenance,213
+10461,2026,Air Quality,34
+10461,2026,Dirty Condition,550
+10461,2026,Illegal Dumping,306
+10461,2026,Indoor Air Quality,72
+10461,2026,Lead,77
+10461,2026,Noise,298
+10461,2026,Noise - Residential,2578
+10461,2026,Noise - Street/Sidewalk,520
+10461,2026,Noise - Vehicle,169
+10461,2026,Rodent,90
+10461,2026,Sidewalk Condition,208
+10461,2026,Street Condition,801
+10461,2026,Water Maintenance,184
+10462,2026,Air Quality,40
+10462,2026,Dirty Condition,467
+10462,2026,Illegal Dumping,205
+10462,2026,Indoor Air Quality,69
+10462,2026,Lead,55
+10462,2026,Noise,302
+10462,2026,Noise - Residential,3583
+10462,2026,Noise - Street/Sidewalk,915
+10462,2026,Noise - Vehicle,207
+10462,2026,Rodent,220
+10462,2026,Sidewalk Condition,145
+10462,2026,Street Condition,759
+10462,2026,Water Maintenance,202
+10463,2026,Air Quality,52
+10463,2026,Dirty Condition,534
+10463,2026,Illegal Dumping,171
+10463,2026,Indoor Air Quality,220
+10463,2026,Lead,64
+10463,2026,Noise,374
+10463,2026,Noise - Residential,3802
+10463,2026,Noise - Street/Sidewalk,2232
+10463,2026,Noise - Vehicle,531
+10463,2026,Rodent,270
+10463,2026,Sidewalk Condition,228
+10463,2026,Street Condition,959
+10463,2026,Water Maintenance,266
+10464,2026,Air Quality,13
+10464,2026,Dirty Condition,26
+10464,2026,Illegal Dumping,7
+10464,2026,Indoor Air Quality,5
+10464,2026,Lead,9
+10464,2026,Noise,98
+10464,2026,Noise - Residential,127
+10464,2026,Noise - Street/Sidewalk,107
+10464,2026,Noise - Vehicle,28
+10464,2026,Rodent,3
+10464,2026,Sidewalk Condition,28
+10464,2026,Street Condition,167
+10464,2026,Water Maintenance,17
+10465,2026,Air Quality,20
+10465,2026,Dirty Condition,280
+10465,2026,Illegal Dumping,359
+10465,2026,Indoor Air Quality,24
+10465,2026,Lead,50
+10465,2026,Noise,292
+10465,2026,Noise - Residential,1530
+10465,2026,Noise - Street/Sidewalk,549
+10465,2026,Noise - Vehicle,145
+10465,2026,Rodent,53
+10465,2026,Sidewalk Condition,155
+10465,2026,Street Condition,649
+10465,2026,Water Maintenance,99
+10466,2026,Air Quality,33
+10466,2026,Dirty Condition,551
+10466,2026,Illegal Dumping,332
+10466,2026,Indoor Air Quality,60
+10466,2026,Lead,53
+10466,2026,Noise,114
+10466,2026,Noise - Residential,6994
+10466,2026,Noise - Street/Sidewalk,644
+10466,2026,Noise - Vehicle,155
+10466,2026,Rodent,161
+10466,2026,Sidewalk Condition,198
+10466,2026,Street Condition,697
+10466,2026,Water Maintenance,537
+10467,2026,Air Quality,50
+10467,2026,Dirty Condition,781
+10467,2026,Illegal Dumping,339
+10467,2026,Indoor Air Quality,127
+10467,2026,Lead,92
+10467,2026,Noise,496
+10467,2026,Noise - Residential,5310
+10467,2026,Noise - Street/Sidewalk,2551
+10467,2026,Noise - Vehicle,393
+10467,2026,Rodent,286
+10467,2026,Sidewalk Condition,166
+10467,2026,Street Condition,735
+10467,2026,Water Maintenance,276
+10468,2026,Air Quality,26
+10468,2026,Dirty Condition,563
+10468,2026,Illegal Dumping,214
+10468,2026,Indoor Air Quality,164
+10468,2026,Lead,45
+10468,2026,Noise,275
+10468,2026,Noise - Residential,6728
+10468,2026,Noise - Street/Sidewalk,3947
+10468,2026,Noise - Vehicle,601
+10468,2026,Rodent,244
+10468,2026,Sidewalk Condition,75
+10468,2026,Street Condition,477
+10468,2026,Water Maintenance,241
+10469,2026,Air Quality,30
+10469,2026,Dirty Condition,439
+10469,2026,Illegal Dumping,307
+10469,2026,Indoor Air Quality,47
+10469,2026,Lead,62
+10469,2026,Noise,267
+10469,2026,Noise - Residential,1863
+10469,2026,Noise - Street/Sidewalk,459
+10469,2026,Noise - Vehicle,269
+10469,2026,Rodent,161
+10469,2026,Sidewalk Condition,150
+10469,2026,Street Condition,591
+10469,2026,Water Maintenance,186
+10470,2026,Air Quality,32
+10470,2026,Dirty Condition,192
+10470,2026,Illegal Dumping,167
+10470,2026,Indoor Air Quality,8
+10470,2026,Lead,20
+10470,2026,Noise,70
+10470,2026,Noise - Residential,406
+10470,2026,Noise - Street/Sidewalk,190
+10470,2026,Noise - Vehicle,35
+10470,2026,Rodent,54
+10470,2026,Sidewalk Condition,52
+10470,2026,Street Condition,267
+10470,2026,Water Maintenance,65
+10471,2026,Air Quality,20
+10471,2026,Dirty Condition,120
+10471,2026,Illegal Dumping,55
+10471,2026,Indoor Air Quality,28
+10471,2026,Lead,52
+10471,2026,Noise,118
+10471,2026,Noise - Residential,567
+10471,2026,Noise - Street/Sidewalk,305
+10471,2026,Noise - Vehicle,181
+10471,2026,Rodent,133
+10471,2026,Sidewalk Condition,66
+10471,2026,Street Condition,633
+10471,2026,Water Maintenance,82
+10472,2026,Air Quality,25
+10472,2026,Dirty Condition,390
+10472,2026,Illegal Dumping,269
+10472,2026,Indoor Air Quality,55
+10472,2026,Lead,35
+10472,2026,Noise,140
+10472,2026,Noise - Residential,2915
+10472,2026,Noise - Street/Sidewalk,1498
+10472,2026,Noise - Vehicle,518
+10472,2026,Rodent,141
+10472,2026,Sidewalk Condition,109
+10472,2026,Street Condition,644
+10472,2026,Water Maintenance,266
+10473,2026,Air Quality,16
+10473,2026,Dirty Condition,236
+10473,2026,Illegal Dumping,167
+10473,2026,Indoor Air Quality,84
+10473,2026,Lead,25
+10473,2026,Noise,270
+10473,2026,Noise - Residential,3691
+10473,2026,Noise - Street/Sidewalk,869
+10473,2026,Noise - Vehicle,257
+10473,2026,Rodent,85
+10473,2026,Sidewalk Condition,123
+10473,2026,Street Condition,432
+10473,2026,Water Maintenance,162
+10474,2026,Air Quality,16
+10474,2026,Dirty Condition,202
+10474,2026,Illegal Dumping,149
+10474,2026,Indoor Air Quality,21
+10474,2026,Lead,8
+10474,2026,Noise,35
+10474,2026,Noise - Residential,464
+10474,2026,Noise - Street/Sidewalk,531
+10474,2026,Noise - Vehicle,144
+10474,2026,Rodent,47
+10474,2026,Sidewalk Condition,26
+10474,2026,Street Condition,128
+10474,2026,Water Maintenance,81
+10475,2026,Air Quality,4
+10475,2026,Dirty Condition,70
+10475,2026,Illegal Dumping,121
+10475,2026,Indoor Air Quality,32
+10475,2026,Lead,16
+10475,2026,Noise,83
+10475,2026,Noise - Residential,357
+10475,2026,Noise - Street/Sidewalk,81
+10475,2026,Noise - Vehicle,65
+10475,2026,Rodent,16
+10475,2026,Sidewalk Condition,16
+10475,2026,Street Condition,228
+10475,2026,Water Maintenance,47
+11001,2026,Air Quality,1
+11001,2026,Dirty Condition,13
+11001,2026,Illegal Dumping,3
+11001,2026,Lead,11
+11001,2026,Noise,11
+11001,2026,Noise - Residential,50
+11001,2026,Noise - Street/Sidewalk,5
+11001,2026,Noise - Vehicle,6
+11001,2026,Rodent,3
+11001,2026,Sidewalk Condition,11
+11001,2026,Street Condition,61
+11001,2026,Water Maintenance,8
+11004,2026,Air Quality,8
+11004,2026,Dirty Condition,76
+11004,2026,Illegal Dumping,15
+11004,2026,Indoor Air Quality,3
+11004,2026,Lead,10
+11004,2026,Noise,22
+11004,2026,Noise - Residential,120
+11004,2026,Noise - Street/Sidewalk,21
+11004,2026,Noise - Vehicle,27
+11004,2026,Rodent,17
+11004,2026,Sidewalk Condition,48
+11004,2026,Street Condition,354
+11004,2026,Water Maintenance,9
+11005,2026,Air Quality,1
+11005,2026,Illegal Dumping,2
+11005,2026,Indoor Air Quality,3
+11005,2026,Lead,1
+11005,2026,Noise,6
+11005,2026,Street Condition,21
+11005,2026,Water Maintenance,1
+11040,2026,Air Quality,2
+11040,2026,Dirty Condition,9
+11040,2026,Illegal Dumping,4
+11040,2026,Lead,2
+11040,2026,Noise,3
+11040,2026,Noise - Residential,6
+11040,2026,Noise - Street/Sidewalk,1
+11040,2026,Noise - Vehicle,1
+11040,2026,Rodent,4
+11040,2026,Sidewalk Condition,15
+11040,2026,Street Condition,50
+11040,2026,Water Maintenance,2
+11101,2026,Air Quality,91
+11101,2026,Dirty Condition,724
+11101,2026,Illegal Dumping,491
+11101,2026,Indoor Air Quality,97
+11101,2026,Lead,143
+11101,2026,Noise,686
+11101,2026,Noise - Residential,2337
+11101,2026,Noise - Street/Sidewalk,983
+11101,2026,Noise - Vehicle,248
+11101,2026,Rodent,109
+11101,2026,Sidewalk Condition,231
+11101,2026,Street Condition,1975
+11101,2026,Water Maintenance,332
+11102,2026,Air Quality,27
+11102,2026,Dirty Condition,345
+11102,2026,Illegal Dumping,148
+11102,2026,Indoor Air Quality,58
+11102,2026,Lead,82
+11102,2026,Noise,282
+11102,2026,Noise - Residential,1390
+11102,2026,Noise - Street/Sidewalk,426
+11102,2026,Noise - Vehicle,80
+11102,2026,Rodent,145
+11102,2026,Sidewalk Condition,145
+11102,2026,Street Condition,669
+11102,2026,Water Maintenance,128
+11103,2026,Air Quality,44
+11103,2026,Dirty Condition,655
+11103,2026,Illegal Dumping,212
+11103,2026,Indoor Air Quality,29
+11103,2026,Lead,93
+11103,2026,Noise,257
+11103,2026,Noise - Residential,1267
+11103,2026,Noise - Street/Sidewalk,487
+11103,2026,Noise - Vehicle,315
+11103,2026,Rodent,624
+11103,2026,Sidewalk Condition,166
+11103,2026,Street Condition,611
+11103,2026,Water Maintenance,68
+11104,2026,Air Quality,33
+11104,2026,Dirty Condition,158
+11104,2026,Illegal Dumping,71
+11104,2026,Indoor Air Quality,50
+11104,2026,Lead,72
+11104,2026,Noise,293
+11104,2026,Noise - Residential,859
+11104,2026,Noise - Street/Sidewalk,191
+11104,2026,Noise - Vehicle,92
+11104,2026,Rodent,99
+11104,2026,Sidewalk Condition,65
+11104,2026,Street Condition,318
+11104,2026,Water Maintenance,47
+11105,2026,Air Quality,30
+11105,2026,Dirty Condition,395
+11105,2026,Illegal Dumping,217
+11105,2026,Indoor Air Quality,24
+11105,2026,Lead,117
+11105,2026,Noise,235
+11105,2026,Noise - Residential,712
+11105,2026,Noise - Street/Sidewalk,430
+11105,2026,Noise - Vehicle,158
+11105,2026,Rodent,218
+11105,2026,Sidewalk Condition,149
+11105,2026,Street Condition,562
+11105,2026,Water Maintenance,98
+11106,2026,Air Quality,44
+11106,2026,Dirty Condition,408
+11106,2026,Illegal Dumping,162
+11106,2026,Indoor Air Quality,45
+11106,2026,Lead,92
+11106,2026,Noise,316
+11106,2026,Noise - Residential,1996
+11106,2026,Noise - Street/Sidewalk,838
+11106,2026,Noise - Vehicle,273
+11106,2026,Rodent,195
+11106,2026,Sidewalk Condition,205
+11106,2026,Street Condition,480
+11106,2026,Water Maintenance,139
+11109,2026,Dirty Condition,3
+11109,2026,Illegal Dumping,3
+11109,2026,Indoor Air Quality,2
+11109,2026,Lead,11
+11109,2026,Noise,56
+11109,2026,Noise - Residential,89
+11109,2026,Noise - Street/Sidewalk,110
+11109,2026,Noise - Vehicle,35
+11109,2026,Rodent,1
+11109,2026,Sidewalk Condition,6
+11109,2026,Street Condition,16
+11109,2026,Water Maintenance,1
+11201,2026,Air Quality,85
+11201,2026,Dirty Condition,467
+11201,2026,Illegal Dumping,272
+11201,2026,Indoor Air Quality,136
+11201,2026,Lead,235
+11201,2026,Noise,1126
+11201,2026,Noise - Residential,4084
+11201,2026,Noise - Street/Sidewalk,2623
+11201,2026,Noise - Vehicle,333
+11201,2026,Rodent,170
+11201,2026,Sidewalk Condition,344
+11201,2026,Street Condition,984
+11201,2026,Water Maintenance,211
+11203,2026,Air Quality,49
+11203,2026,Dirty Condition,347
+11203,2026,Illegal Dumping,371
+11203,2026,Indoor Air Quality,100
+11203,2026,Lead,106
+11203,2026,Noise,317
+11203,2026,Noise - Residential,2553
+11203,2026,Noise - Street/Sidewalk,1253
+11203,2026,Noise - Vehicle,287
+11203,2026,Rodent,197
+11203,2026,Sidewalk Condition,159
+11203,2026,Street Condition,537
+11203,2026,Water Maintenance,294
+11204,2026,Air Quality,52
+11204,2026,Dirty Condition,339
+11204,2026,Illegal Dumping,267
+11204,2026,Indoor Air Quality,44
+11204,2026,Lead,93
+11204,2026,Noise,248
+11204,2026,Noise - Residential,989
+11204,2026,Noise - Street/Sidewalk,454
+11204,2026,Noise - Vehicle,180
+11204,2026,Rodent,112
+11204,2026,Sidewalk Condition,248
+11204,2026,Street Condition,685
+11204,2026,Water Maintenance,235
+11205,2026,Air Quality,70
+11205,2026,Dirty Condition,358
+11205,2026,Illegal Dumping,212
+11205,2026,Indoor Air Quality,69
+11205,2026,Lead,82
+11205,2026,Noise,487
+11205,2026,Noise - Residential,1261
+11205,2026,Noise - Street/Sidewalk,598
+11205,2026,Noise - Vehicle,172
+11205,2026,Rodent,297
+11205,2026,Sidewalk Condition,161
+11205,2026,Street Condition,662
+11205,2026,Water Maintenance,120
+11206,2026,Air Quality,80
+11206,2026,Dirty Condition,950
+11206,2026,Illegal Dumping,301
+11206,2026,Indoor Air Quality,93
+11206,2026,Lead,106
+11206,2026,Noise,999
+11206,2026,Noise - Residential,3569
+11206,2026,Noise - Street/Sidewalk,1892
+11206,2026,Noise - Vehicle,366
+11206,2026,Rodent,350
+11206,2026,Sidewalk Condition,195
+11206,2026,Street Condition,743
+11206,2026,Water Maintenance,230
+11207,2026,Air Quality,38
+11207,2026,Dirty Condition,948
+11207,2026,Illegal Dumping,923
+11207,2026,Indoor Air Quality,152
+11207,2026,Lead,99
+11207,2026,Noise,406
+11207,2026,Noise - Residential,4296
+11207,2026,Noise - Street/Sidewalk,1446
+11207,2026,Noise - Vehicle,336
+11207,2026,Rodent,215
+11207,2026,Sidewalk Condition,212
+11207,2026,Street Condition,1071
+11207,2026,Water Maintenance,360
+11208,2026,Air Quality,32
+11208,2026,Dirty Condition,711
+11208,2026,Illegal Dumping,700
+11208,2026,Indoor Air Quality,66
+11208,2026,Lead,60
+11208,2026,Noise,372
+11208,2026,Noise - Residential,4855
+11208,2026,Noise - Street/Sidewalk,1102
+11208,2026,Noise - Vehicle,343
+11208,2026,Rodent,121
+11208,2026,Sidewalk Condition,257
+11208,2026,Street Condition,1270
+11208,2026,Water Maintenance,360
+11209,2026,Air Quality,51
+11209,2026,Dirty Condition,422
+11209,2026,Illegal Dumping,247
+11209,2026,Indoor Air Quality,105
+11209,2026,Lead,170
+11209,2026,Noise,530
+11209,2026,Noise - Residential,1589
+11209,2026,Noise - Street/Sidewalk,510
+11209,2026,Noise - Vehicle,294
+11209,2026,Rodent,324
+11209,2026,Sidewalk Condition,357
+11209,2026,Street Condition,869
+11209,2026,Water Maintenance,148
+11210,2026,Air Quality,21
+11210,2026,Dirty Condition,456
+11210,2026,Illegal Dumping,213
+11210,2026,Indoor Air Quality,41
+11210,2026,Lead,81
+11210,2026,Noise,226
+11210,2026,Noise - Residential,2280
+11210,2026,Noise - Street/Sidewalk,431
+11210,2026,Noise - Vehicle,126
+11210,2026,Rodent,190
+11210,2026,Sidewalk Condition,242
+11210,2026,Street Condition,659
+11210,2026,Water Maintenance,344
+11211,2026,Air Quality,102
+11211,2026,Dirty Condition,920
+11211,2026,Illegal Dumping,474
+11211,2026,Indoor Air Quality,129
+11211,2026,Lead,198
+11211,2026,Noise,782
+11211,2026,Noise - Residential,3206
+11211,2026,Noise - Street/Sidewalk,2052
+11211,2026,Noise - Vehicle,424
+11211,2026,Rodent,250
+11211,2026,Sidewalk Condition,217
+11211,2026,Street Condition,863
+11211,2026,Water Maintenance,335
+11212,2026,Air Quality,59
+11212,2026,Dirty Condition,391
+11212,2026,Illegal Dumping,299
+11212,2026,Indoor Air Quality,108
+11212,2026,Lead,53
+11212,2026,Noise,391
+11212,2026,Noise - Residential,4382
+11212,2026,Noise - Street/Sidewalk,1361
+11212,2026,Noise - Vehicle,452
+11212,2026,Rodent,177
+11212,2026,Sidewalk Condition,144
+11212,2026,Street Condition,661
+11212,2026,Water Maintenance,260
+11213,2026,Air Quality,36
+11213,2026,Dirty Condition,530
+11213,2026,Illegal Dumping,181
+11213,2026,Indoor Air Quality,89
+11213,2026,Lead,106
+11213,2026,Noise,269
+11213,2026,Noise - Residential,3537
+11213,2026,Noise - Street/Sidewalk,1952
+11213,2026,Noise - Vehicle,589
+11213,2026,Rodent,366
+11213,2026,Sidewalk Condition,155
+11213,2026,Street Condition,474
+11213,2026,Water Maintenance,140
+11214,2026,Air Quality,50
+11214,2026,Dirty Condition,430
+11214,2026,Illegal Dumping,331
+11214,2026,Indoor Air Quality,42
+11214,2026,Lead,111
+11214,2026,Noise,263
+11214,2026,Noise - Residential,10575
+11214,2026,Noise - Street/Sidewalk,219
+11214,2026,Noise - Vehicle,140
+11214,2026,Rodent,135
+11214,2026,Sidewalk Condition,255
+11214,2026,Street Condition,780
+11214,2026,Water Maintenance,166
+11215,2026,Air Quality,131
+11215,2026,Dirty Condition,694
+11215,2026,Illegal Dumping,387
+11215,2026,Indoor Air Quality,97
+11215,2026,Lead,358
+11215,2026,Noise,1404
+11215,2026,Noise - Residential,924
+11215,2026,Noise - Street/Sidewalk,440
+11215,2026,Noise - Vehicle,228
+11215,2026,Rodent,311
+11215,2026,Sidewalk Condition,517
+11215,2026,Street Condition,1249
+11215,2026,Water Maintenance,446
+11216,2026,Air Quality,69
+11216,2026,Dirty Condition,1004
+11216,2026,Illegal Dumping,394
+11216,2026,Indoor Air Quality,124
+11216,2026,Lead,210
+11216,2026,Noise,504
+11216,2026,Noise - Residential,2772
+11216,2026,Noise - Street/Sidewalk,1396
+11216,2026,Noise - Vehicle,275
+11216,2026,Rodent,544
+11216,2026,Sidewalk Condition,183
+11216,2026,Street Condition,663
+11216,2026,Water Maintenance,212
+11217,2026,Air Quality,64
+11217,2026,Dirty Condition,463
+11217,2026,Illegal Dumping,222
+11217,2026,Indoor Air Quality,81
+11217,2026,Lead,165
+11217,2026,Noise,865
+11217,2026,Noise - Residential,1349
+11217,2026,Noise - Street/Sidewalk,1218
+11217,2026,Noise - Vehicle,263
+11217,2026,Rodent,153
+11217,2026,Sidewalk Condition,314
+11217,2026,Street Condition,530
+11217,2026,Water Maintenance,169
+11218,2026,Air Quality,88
+11218,2026,Dirty Condition,603
+11218,2026,Illegal Dumping,292
+11218,2026,Indoor Air Quality,62
+11218,2026,Lead,137
+11218,2026,Noise,405
+11218,2026,Noise - Residential,1666
+11218,2026,Noise - Street/Sidewalk,555
+11218,2026,Noise - Vehicle,177
+11218,2026,Rodent,318
+11218,2026,Sidewalk Condition,285
+11218,2026,Street Condition,1006
+11218,2026,Water Maintenance,133
+11219,2026,Air Quality,30
+11219,2026,Dirty Condition,462
+11219,2026,Illegal Dumping,286
+11219,2026,Indoor Air Quality,42
+11219,2026,Lead,63
+11219,2026,Noise,161
+11219,2026,Noise - Residential,962
+11219,2026,Noise - Street/Sidewalk,395
+11219,2026,Noise - Vehicle,88
+11219,2026,Rodent,91
+11219,2026,Sidewalk Condition,224
+11219,2026,Street Condition,888
+11219,2026,Water Maintenance,210
+11220,2026,Air Quality,46
+11220,2026,Dirty Condition,637
+11220,2026,Illegal Dumping,462
+11220,2026,Indoor Air Quality,53
+11220,2026,Lead,109
+11220,2026,Noise,323
+11220,2026,Noise - Residential,1649
+11220,2026,Noise - Street/Sidewalk,1627
+11220,2026,Noise - Vehicle,232
+11220,2026,Rodent,189
+11220,2026,Sidewalk Condition,208
+11220,2026,Street Condition,976
+11220,2026,Water Maintenance,235
+11221,2026,Air Quality,52
+11221,2026,Dirty Condition,919
+11221,2026,Illegal Dumping,425
+11221,2026,Indoor Air Quality,110
+11221,2026,Lead,168
+11221,2026,Noise,687
+11221,2026,Noise - Residential,4418
+11221,2026,Noise - Street/Sidewalk,1727
+11221,2026,Noise - Vehicle,500
+11221,2026,Rodent,513
+11221,2026,Sidewalk Condition,239
+11221,2026,Street Condition,822
+11221,2026,Water Maintenance,278
+11222,2026,Air Quality,116
+11222,2026,Dirty Condition,662
+11222,2026,Illegal Dumping,365
+11222,2026,Indoor Air Quality,63
+11222,2026,Lead,263
+11222,2026,Noise,836
+11222,2026,Noise - Residential,1490
+11222,2026,Noise - Street/Sidewalk,851
+11222,2026,Noise - Vehicle,263
+11222,2026,Rodent,210
+11222,2026,Sidewalk Condition,206
+11222,2026,Street Condition,797
+11222,2026,Water Maintenance,191
+11223,2026,Air Quality,44
+11223,2026,Dirty Condition,501
+11223,2026,Illegal Dumping,311
+11223,2026,Indoor Air Quality,61
+11223,2026,Lead,89
+11223,2026,Noise,279
+11223,2026,Noise - Residential,3018
+11223,2026,Noise - Street/Sidewalk,303
+11223,2026,Noise - Vehicle,99
+11223,2026,Rodent,121
+11223,2026,Sidewalk Condition,361
+11223,2026,Street Condition,1176
+11223,2026,Water Maintenance,132
+11224,2026,Air Quality,11
+11224,2026,Dirty Condition,220
+11224,2026,Illegal Dumping,79
+11224,2026,Indoor Air Quality,62
+11224,2026,Lead,29
+11224,2026,Noise,180
+11224,2026,Noise - Residential,2125
+11224,2026,Noise - Street/Sidewalk,705
+11224,2026,Noise - Vehicle,94
+11224,2026,Rodent,67
+11224,2026,Sidewalk Condition,69
+11224,2026,Street Condition,333
+11224,2026,Water Maintenance,132
+11225,2026,Air Quality,68
+11225,2026,Dirty Condition,657
+11225,2026,Illegal Dumping,203
+11225,2026,Indoor Air Quality,108
+11225,2026,Lead,152
+11225,2026,Noise,652
+11225,2026,Noise - Residential,3708
+11225,2026,Noise - Street/Sidewalk,1615
+11225,2026,Noise - Vehicle,180
+11225,2026,Rodent,412
+11225,2026,Sidewalk Condition,175
+11225,2026,Street Condition,414
+11225,2026,Water Maintenance,168
+11226,2026,Air Quality,42
+11226,2026,Dirty Condition,1498
+11226,2026,Illegal Dumping,301
+11226,2026,Indoor Air Quality,167
+11226,2026,Lead,166
+11226,2026,Noise,808
+11226,2026,Noise - Residential,7888
+11226,2026,Noise - Street/Sidewalk,2838
+11226,2026,Noise - Vehicle,504
+11226,2026,Rodent,588
+11226,2026,Sidewalk Condition,260
+11226,2026,Street Condition,715
+11226,2026,Water Maintenance,189
+11228,2026,Air Quality,19
+11228,2026,Dirty Condition,143
+11228,2026,Illegal Dumping,148
+11228,2026,Indoor Air Quality,24
+11228,2026,Lead,69
+11228,2026,Noise,144
+11228,2026,Noise - Residential,414
+11228,2026,Noise - Street/Sidewalk,135
+11228,2026,Noise - Vehicle,53
+11228,2026,Rodent,76
+11228,2026,Sidewalk Condition,149
+11228,2026,Street Condition,551
+11228,2026,Water Maintenance,117
+11229,2026,Air Quality,57
+11229,2026,Dirty Condition,710
+11229,2026,Illegal Dumping,351
+11229,2026,Indoor Air Quality,57
+11229,2026,Lead,116
+11229,2026,Noise,410
+11229,2026,Noise - Residential,2305
+11229,2026,Noise - Street/Sidewalk,519
+11229,2026,Noise - Vehicle,100
+11229,2026,Rodent,120
+11229,2026,Sidewalk Condition,275
+11229,2026,Street Condition,795
+11229,2026,Water Maintenance,255
+11230,2026,Air Quality,46
+11230,2026,Dirty Condition,640
+11230,2026,Illegal Dumping,259
+11230,2026,Indoor Air Quality,69
+11230,2026,Lead,122
+11230,2026,Noise,299
+11230,2026,Noise - Residential,2702
+11230,2026,Noise - Street/Sidewalk,549
+11230,2026,Noise - Vehicle,204
+11230,2026,Rodent,283
+11230,2026,Sidewalk Condition,191
+11230,2026,Street Condition,880
+11230,2026,Water Maintenance,319
+11231,2026,Air Quality,118
+11231,2026,Dirty Condition,402
+11231,2026,Illegal Dumping,207
+11231,2026,Indoor Air Quality,27
+11231,2026,Lead,152
+11231,2026,Noise,505
+11231,2026,Noise - Residential,1039
+11231,2026,Noise - Street/Sidewalk,379
+11231,2026,Noise - Vehicle,87
+11231,2026,Rodent,170
+11231,2026,Sidewalk Condition,195
+11231,2026,Street Condition,695
+11231,2026,Water Maintenance,102
+11232,2026,Air Quality,30
+11232,2026,Dirty Condition,352
+11232,2026,Illegal Dumping,235
+11232,2026,Indoor Air Quality,22
+11232,2026,Lead,42
+11232,2026,Noise,237
+11232,2026,Noise - Residential,881
+11232,2026,Noise - Street/Sidewalk,1230
+11232,2026,Noise - Vehicle,149
+11232,2026,Rodent,129
+11232,2026,Sidewalk Condition,109
+11232,2026,Street Condition,577
+11232,2026,Water Maintenance,157
+11233,2026,Air Quality,41
+11233,2026,Dirty Condition,665
+11233,2026,Illegal Dumping,336
+11233,2026,Indoor Air Quality,99
+11233,2026,Lead,101
+11233,2026,Noise,398
+11233,2026,Noise - Residential,3542
+11233,2026,Noise - Street/Sidewalk,1211
+11233,2026,Noise - Vehicle,182
+11233,2026,Rodent,655
+11233,2026,Sidewalk Condition,146
+11233,2026,Street Condition,776
+11233,2026,Water Maintenance,233
+11234,2026,Air Quality,35
+11234,2026,Dirty Condition,464
+11234,2026,Illegal Dumping,312
+11234,2026,Indoor Air Quality,27
+11234,2026,Lead,157
+11234,2026,Noise,238
+11234,2026,Noise - Residential,1974
+11234,2026,Noise - Street/Sidewalk,400
+11234,2026,Noise - Vehicle,131
+11234,2026,Rodent,137
+11234,2026,Sidewalk Condition,357
+11234,2026,Street Condition,1077
+11234,2026,Water Maintenance,247
+11235,2026,Air Quality,58
+11235,2026,Dirty Condition,820
+11235,2026,Illegal Dumping,385
+11235,2026,Indoor Air Quality,118
+11235,2026,Lead,68
+11235,2026,Noise,342
+11235,2026,Noise - Residential,2013
+11235,2026,Noise - Street/Sidewalk,804
+11235,2026,Noise - Vehicle,357
+11235,2026,Rodent,191
+11235,2026,Sidewalk Condition,489
+11235,2026,Street Condition,660
+11235,2026,Water Maintenance,239
+11236,2026,Air Quality,18
+11236,2026,Dirty Condition,397
+11236,2026,Illegal Dumping,503
+11236,2026,Indoor Air Quality,60
+11236,2026,Lead,64
+11236,2026,Noise,196
+11236,2026,Noise - Residential,1989
+11236,2026,Noise - Street/Sidewalk,549
+11236,2026,Noise - Vehicle,204
+11236,2026,Rodent,86
+11236,2026,Sidewalk Condition,219
+11236,2026,Street Condition,854
+11236,2026,Water Maintenance,376
+11237,2026,Air Quality,44
+11237,2026,Dirty Condition,892
+11237,2026,Illegal Dumping,303
+11237,2026,Indoor Air Quality,59
+11237,2026,Lead,94
+11237,2026,Noise,401
+11237,2026,Noise - Residential,2370
+11237,2026,Noise - Street/Sidewalk,2360
+11237,2026,Noise - Vehicle,279
+11237,2026,Rodent,222
+11237,2026,Sidewalk Condition,134
+11237,2026,Street Condition,763
+11237,2026,Water Maintenance,275
+11238,2026,Air Quality,114
+11238,2026,Dirty Condition,924
+11238,2026,Illegal Dumping,334
+11238,2026,Indoor Air Quality,93
+11238,2026,Lead,222
+11238,2026,Noise,995
+11238,2026,Noise - Residential,2036
+11238,2026,Noise - Street/Sidewalk,1665
+11238,2026,Noise - Vehicle,352
+11238,2026,Rodent,430
+11238,2026,Sidewalk Condition,307
+11238,2026,Street Condition,759
+11238,2026,Water Maintenance,293
+11239,2026,Air Quality,2
+11239,2026,Dirty Condition,49
+11239,2026,Illegal Dumping,28
+11239,2026,Indoor Air Quality,74
+11239,2026,Lead,8
+11239,2026,Noise,63
+11239,2026,Noise - Residential,507
+11239,2026,Noise - Street/Sidewalk,46
+11239,2026,Noise - Vehicle,31
+11239,2026,Rodent,22
+11239,2026,Sidewalk Condition,14
+11239,2026,Street Condition,135
+11239,2026,Water Maintenance,38
+11241,2026,Illegal Dumping,2
+11241,2026,Noise - Street/Sidewalk,1
+11241,2026,Water Maintenance,2
+11242,2026,Noise,2
+11242,2026,Street Condition,1
+11249,2026,Air Quality,40
+11249,2026,Dirty Condition,359
+11249,2026,Illegal Dumping,158
+11249,2026,Indoor Air Quality,54
+11249,2026,Lead,80
+11249,2026,Noise,533
+11249,2026,Noise - Residential,1918
+11249,2026,Noise - Street/Sidewalk,864
+11249,2026,Noise - Vehicle,300
+11249,2026,Rodent,75
+11249,2026,Sidewalk Condition,102
+11249,2026,Street Condition,430
+11249,2026,Water Maintenance,91
+11251,2026,Noise - Street/Sidewalk,3
+11251,2026,Sidewalk Condition,1
+11354,2026,Air Quality,65
+11354,2026,Dirty Condition,393
+11354,2026,Illegal Dumping,183
+11354,2026,Indoor Air Quality,46
+11354,2026,Lead,71
+11354,2026,Noise,286
+11354,2026,Noise - Residential,1133
+11354,2026,Noise - Street/Sidewalk,410
+11354,2026,Noise - Vehicle,92
+11354,2026,Rodent,85
+11354,2026,Sidewalk Condition,162
+11354,2026,Street Condition,1047
+11354,2026,Water Maintenance,102
+11355,2026,Air Quality,38
+11355,2026,Dirty Condition,758
+11355,2026,Illegal Dumping,183
+11355,2026,Indoor Air Quality,41
+11355,2026,Lead,105
+11355,2026,Noise,171
+11355,2026,Noise - Residential,3628
+11355,2026,Noise - Street/Sidewalk,642
+11355,2026,Noise - Vehicle,479
+11355,2026,Rodent,160
+11355,2026,Sidewalk Condition,188
+11355,2026,Street Condition,1043
+11355,2026,Water Maintenance,113
+11356,2026,Air Quality,5
+11356,2026,Dirty Condition,232
+11356,2026,Illegal Dumping,147
+11356,2026,Indoor Air Quality,31
+11356,2026,Lead,22
+11356,2026,Noise,86
+11356,2026,Noise - Residential,779
+11356,2026,Noise - Street/Sidewalk,165
+11356,2026,Noise - Vehicle,106
+11356,2026,Rodent,34
+11356,2026,Sidewalk Condition,62
+11356,2026,Street Condition,499
+11356,2026,Water Maintenance,67
+11357,2026,Air Quality,27
+11357,2026,Dirty Condition,195
+11357,2026,Illegal Dumping,118
+11357,2026,Indoor Air Quality,8
+11357,2026,Lead,60
+11357,2026,Noise,153
+11357,2026,Noise - Residential,500
+11357,2026,Noise - Street/Sidewalk,215
+11357,2026,Noise - Vehicle,154
+11357,2026,Rodent,64
+11357,2026,Sidewalk Condition,153
+11357,2026,Street Condition,922
+11357,2026,Water Maintenance,141
+11358,2026,Air Quality,20
+11358,2026,Dirty Condition,268
+11358,2026,Illegal Dumping,108
+11358,2026,Indoor Air Quality,11
+11358,2026,Lead,85
+11358,2026,Noise,131
+11358,2026,Noise - Residential,1046
+11358,2026,Noise - Street/Sidewalk,300
+11358,2026,Noise - Vehicle,33
+11358,2026,Rodent,94
+11358,2026,Sidewalk Condition,142
+11358,2026,Street Condition,1098
+11358,2026,Water Maintenance,117
+11359,2026,Dirty Condition,2
+11359,2026,Illegal Dumping,1
+11359,2026,Noise,9
+11359,2026,Noise - Street/Sidewalk,9
+11359,2026,Noise - Vehicle,2
+11359,2026,Sidewalk Condition,2
+11359,2026,Street Condition,3
+11360,2026,Air Quality,14
+11360,2026,Dirty Condition,34
+11360,2026,Illegal Dumping,35
+11360,2026,Indoor Air Quality,2
+11360,2026,Lead,20
+11360,2026,Noise,104
+11360,2026,Noise - Residential,224
+11360,2026,Noise - Street/Sidewalk,50
+11360,2026,Noise - Vehicle,30
+11360,2026,Rodent,15
+11360,2026,Sidewalk Condition,49
+11360,2026,Street Condition,172
+11360,2026,Water Maintenance,61
+11361,2026,Air Quality,24
+11361,2026,Dirty Condition,196
+11361,2026,Illegal Dumping,190
+11361,2026,Indoor Air Quality,10
+11361,2026,Lead,54
+11361,2026,Noise,135
+11361,2026,Noise - Residential,446
+11361,2026,Noise - Street/Sidewalk,103
+11361,2026,Noise - Vehicle,77
+11361,2026,Rodent,50
+11361,2026,Sidewalk Condition,130
+11361,2026,Street Condition,956
+11361,2026,Water Maintenance,88
+11362,2026,Air Quality,1
+11362,2026,Dirty Condition,69
+11362,2026,Illegal Dumping,44
+11362,2026,Indoor Air Quality,4
+11362,2026,Lead,22
+11362,2026,Noise,53
+11362,2026,Noise - Residential,153
+11362,2026,Noise - Street/Sidewalk,23
+11362,2026,Noise - Vehicle,23
+11362,2026,Rodent,18
+11362,2026,Sidewalk Condition,75
+11362,2026,Street Condition,493
+11362,2026,Water Maintenance,77
+11363,2026,Air Quality,4
+11363,2026,Dirty Condition,25
+11363,2026,Illegal Dumping,13
+11363,2026,Indoor Air Quality,5
+11363,2026,Lead,22
+11363,2026,Noise,20
+11363,2026,Noise - Residential,60
+11363,2026,Noise - Street/Sidewalk,16
+11363,2026,Noise - Vehicle,21
+11363,2026,Rodent,2
+11363,2026,Sidewalk Condition,56
+11363,2026,Street Condition,311
+11363,2026,Water Maintenance,78
+11364,2026,Air Quality,16
+11364,2026,Dirty Condition,67
+11364,2026,Illegal Dumping,79
+11364,2026,Indoor Air Quality,5
+11364,2026,Lead,40
+11364,2026,Noise,70
+11364,2026,Noise - Residential,415
+11364,2026,Noise - Street/Sidewalk,133
+11364,2026,Noise - Vehicle,52
+11364,2026,Rodent,20
+11364,2026,Sidewalk Condition,81
+11364,2026,Street Condition,971
+11364,2026,Water Maintenance,60
+11365,2026,Air Quality,11
+11365,2026,Dirty Condition,414
+11365,2026,Illegal Dumping,87
+11365,2026,Indoor Air Quality,73
+11365,2026,Lead,35
+11365,2026,Noise,134
+11365,2026,Noise - Residential,1321
+11365,2026,Noise - Street/Sidewalk,107
+11365,2026,Noise - Vehicle,1062
+11365,2026,Rodent,69
+11365,2026,Sidewalk Condition,134
+11365,2026,Street Condition,1121
+11365,2026,Water Maintenance,124
+11366,2026,Air Quality,232
+11366,2026,Dirty Condition,143
+11366,2026,Illegal Dumping,35
+11366,2026,Indoor Air Quality,3
+11366,2026,Lead,21
+11366,2026,Noise,1040
+11366,2026,Noise - Residential,1620
+11366,2026,Noise - Street/Sidewalk,24
+11366,2026,Noise - Vehicle,4177
+11366,2026,Rodent,88
+11366,2026,Sidewalk Condition,99
+11366,2026,Street Condition,466
+11366,2026,Water Maintenance,55
+11367,2026,Air Quality,7
+11367,2026,Dirty Condition,225
+11367,2026,Illegal Dumping,130
+11367,2026,Indoor Air Quality,40
+11367,2026,Lead,44
+11367,2026,Noise,93
+11367,2026,Noise - Residential,994
+11367,2026,Noise - Street/Sidewalk,152
+11367,2026,Noise - Vehicle,67
+11367,2026,Rodent,105
+11367,2026,Sidewalk Condition,134
+11367,2026,Street Condition,1139
+11367,2026,Water Maintenance,92
+11368,2026,Air Quality,36
+11368,2026,Dirty Condition,482
+11368,2026,Illegal Dumping,339
+11368,2026,Indoor Air Quality,36
+11368,2026,Lead,61
+11368,2026,Noise,202
+11368,2026,Noise - Residential,3265
+11368,2026,Noise - Street/Sidewalk,2787
+11368,2026,Noise - Vehicle,453
+11368,2026,Rodent,160
+11368,2026,Sidewalk Condition,143
+11368,2026,Street Condition,1074
+11368,2026,Water Maintenance,161
+11369,2026,Air Quality,12
+11369,2026,Dirty Condition,245
+11369,2026,Illegal Dumping,198
+11369,2026,Indoor Air Quality,18
+11369,2026,Lead,50
+11369,2026,Noise,91
+11369,2026,Noise - Residential,960
+11369,2026,Noise - Street/Sidewalk,240
+11369,2026,Noise - Vehicle,82
+11369,2026,Rodent,103
+11369,2026,Sidewalk Condition,69
+11369,2026,Street Condition,542
+11369,2026,Water Maintenance,96
+11370,2026,Air Quality,8
+11370,2026,Dirty Condition,129
+11370,2026,Illegal Dumping,111
+11370,2026,Indoor Air Quality,8
+11370,2026,Lead,37
+11370,2026,Noise,63
+11370,2026,Noise - Residential,426
+11370,2026,Noise - Street/Sidewalk,136
+11370,2026,Noise - Vehicle,50
+11370,2026,Rodent,39
+11370,2026,Sidewalk Condition,60
+11370,2026,Street Condition,668
+11370,2026,Water Maintenance,70
+11371,2026,Air Quality,1
+11371,2026,Street Condition,7
+11372,2026,Air Quality,39
+11372,2026,Dirty Condition,454
+11372,2026,Illegal Dumping,189
+11372,2026,Indoor Air Quality,71
+11372,2026,Lead,98
+11372,2026,Noise,274
+11372,2026,Noise - Residential,2026
+11372,2026,Noise - Street/Sidewalk,1348
+11372,2026,Noise - Vehicle,2597
+11372,2026,Rodent,109
+11372,2026,Sidewalk Condition,140
+11372,2026,Street Condition,912
+11372,2026,Water Maintenance,157
+11373,2026,Air Quality,31
+11373,2026,Dirty Condition,264
+11373,2026,Illegal Dumping,178
+11373,2026,Indoor Air Quality,58
+11373,2026,Lead,105
+11373,2026,Noise,242
+11373,2026,Noise - Residential,2806
+11373,2026,Noise - Street/Sidewalk,878
+11373,2026,Noise - Vehicle,403
+11373,2026,Rodent,93
+11373,2026,Sidewalk Condition,172
+11373,2026,Street Condition,1230
+11373,2026,Water Maintenance,124
+11374,2026,Air Quality,18
+11374,2026,Dirty Condition,169
+11374,2026,Illegal Dumping,57
+11374,2026,Indoor Air Quality,150
+11374,2026,Lead,46
+11374,2026,Noise,262
+11374,2026,Noise - Residential,1632
+11374,2026,Noise - Street/Sidewalk,167
+11374,2026,Noise - Vehicle,93
+11374,2026,Rodent,166
+11374,2026,Sidewalk Condition,91
+11374,2026,Street Condition,618
+11374,2026,Water Maintenance,83
+11375,2026,Air Quality,77
+11375,2026,Dirty Condition,323
+11375,2026,Illegal Dumping,203
+11375,2026,Indoor Air Quality,73
+11375,2026,Lead,169
+11375,2026,Noise,478
+11375,2026,Noise - Residential,1460
+11375,2026,Noise - Street/Sidewalk,506
+11375,2026,Noise - Vehicle,188
+11375,2026,Rodent,153
+11375,2026,Sidewalk Condition,255
+11375,2026,Street Condition,1660
+11375,2026,Water Maintenance,184
+11377,2026,Air Quality,40
+11377,2026,Dirty Condition,409
+11377,2026,Illegal Dumping,354
+11377,2026,Indoor Air Quality,216
+11377,2026,Lead,121
+11377,2026,Noise,371
+11377,2026,Noise - Residential,2271
+11377,2026,Noise - Street/Sidewalk,975
+11377,2026,Noise - Vehicle,216
+11377,2026,Rodent,152
+11377,2026,Sidewalk Condition,209
+11377,2026,Street Condition,1726
+11377,2026,Water Maintenance,186
+11378,2026,Air Quality,28
+11378,2026,Dirty Condition,220
+11378,2026,Illegal Dumping,179
+11378,2026,Indoor Air Quality,20
+11378,2026,Lead,58
+11378,2026,Noise,93
+11378,2026,Noise - Residential,692
+11378,2026,Noise - Street/Sidewalk,444
+11378,2026,Noise - Vehicle,138
+11378,2026,Rodent,95
+11378,2026,Sidewalk Condition,159
+11378,2026,Street Condition,1309
+11378,2026,Water Maintenance,135
+11379,2026,Air Quality,14
+11379,2026,Dirty Condition,172
+11379,2026,Illegal Dumping,123
+11379,2026,Indoor Air Quality,16
+11379,2026,Lead,54
+11379,2026,Noise,174
+11379,2026,Noise - Residential,598
+11379,2026,Noise - Street/Sidewalk,110
+11379,2026,Noise - Vehicle,74
+11379,2026,Rodent,96
+11379,2026,Sidewalk Condition,183
+11379,2026,Street Condition,808
+11379,2026,Water Maintenance,99
+11385,2026,Air Quality,127
+11385,2026,Dirty Condition,996
+11385,2026,Illegal Dumping,611
+11385,2026,Indoor Air Quality,75
+11385,2026,Lead,197
+11385,2026,Noise,553
+11385,2026,Noise - Residential,2726
+11385,2026,Noise - Street/Sidewalk,1261
+11385,2026,Noise - Vehicle,359
+11385,2026,Rodent,318
+11385,2026,Sidewalk Condition,361
+11385,2026,Street Condition,1879
+11385,2026,Water Maintenance,302
+11411,2026,Air Quality,2
+11411,2026,Dirty Condition,144
+11411,2026,Illegal Dumping,157
+11411,2026,Indoor Air Quality,4
+11411,2026,Lead,19
+11411,2026,Noise,64
+11411,2026,Noise - Residential,305
+11411,2026,Noise - Street/Sidewalk,53
+11411,2026,Noise - Vehicle,47
+11411,2026,Rodent,30
+11411,2026,Sidewalk Condition,68
+11411,2026,Street Condition,590
+11411,2026,Water Maintenance,48
+11412,2026,Air Quality,16
+11412,2026,Dirty Condition,217
+11412,2026,Illegal Dumping,316
+11412,2026,Indoor Air Quality,8
+11412,2026,Lead,70
+11412,2026,Noise,94
+11412,2026,Noise - Residential,665
+11412,2026,Noise - Street/Sidewalk,154
+11412,2026,Noise - Vehicle,70
+11412,2026,Rodent,49
+11412,2026,Sidewalk Condition,137
+11412,2026,Street Condition,830
+11412,2026,Water Maintenance,105
+11413,2026,Air Quality,13
+11413,2026,Dirty Condition,221
+11413,2026,Illegal Dumping,421
+11413,2026,Indoor Air Quality,14
+11413,2026,Lead,52
+11413,2026,Noise,108
+11413,2026,Noise - Residential,696
+11413,2026,Noise - Street/Sidewalk,196
+11413,2026,Noise - Vehicle,109
+11413,2026,Rodent,73
+11413,2026,Sidewalk Condition,193
+11413,2026,Street Condition,947
+11413,2026,Water Maintenance,114
+11414,2026,Air Quality,10
+11414,2026,Dirty Condition,133
+11414,2026,Illegal Dumping,201
+11414,2026,Indoor Air Quality,13
+11414,2026,Lead,21
+11414,2026,Noise,62
+11414,2026,Noise - Residential,550
+11414,2026,Noise - Street/Sidewalk,176
+11414,2026,Noise - Vehicle,59
+11414,2026,Rodent,33
+11414,2026,Sidewalk Condition,104
+11414,2026,Street Condition,546
+11414,2026,Water Maintenance,49
+11415,2026,Air Quality,11
+11415,2026,Dirty Condition,69
+11415,2026,Illegal Dumping,45
+11415,2026,Indoor Air Quality,17
+11415,2026,Lead,32
+11415,2026,Noise,124
+11415,2026,Noise - Residential,873
+11415,2026,Noise - Street/Sidewalk,108
+11415,2026,Noise - Vehicle,94
+11415,2026,Rodent,50
+11415,2026,Sidewalk Condition,72
+11415,2026,Street Condition,593
+11415,2026,Water Maintenance,20
+11416,2026,Air Quality,34
+11416,2026,Dirty Condition,162
+11416,2026,Illegal Dumping,147
+11416,2026,Indoor Air Quality,11
+11416,2026,Lead,20
+11416,2026,Noise,71
+11416,2026,Noise - Residential,928
+11416,2026,Noise - Street/Sidewalk,212
+11416,2026,Noise - Vehicle,96
+11416,2026,Rodent,29
+11416,2026,Sidewalk Condition,69
+11416,2026,Street Condition,565
+11416,2026,Water Maintenance,57
+11417,2026,Air Quality,65
+11417,2026,Dirty Condition,269
+11417,2026,Illegal Dumping,229
+11417,2026,Indoor Air Quality,16
+11417,2026,Lead,24
+11417,2026,Noise,61
+11417,2026,Noise - Residential,985
+11417,2026,Noise - Street/Sidewalk,272
+11417,2026,Noise - Vehicle,126
+11417,2026,Rodent,63
+11417,2026,Sidewalk Condition,66
+11417,2026,Street Condition,841
+11417,2026,Water Maintenance,52
+11418,2026,Air Quality,24
+11418,2026,Dirty Condition,256
+11418,2026,Illegal Dumping,201
+11418,2026,Indoor Air Quality,30
+11418,2026,Lead,50
+11418,2026,Noise,122
+11418,2026,Noise - Residential,1092
+11418,2026,Noise - Street/Sidewalk,229
+11418,2026,Noise - Vehicle,166
+11418,2026,Rodent,38
+11418,2026,Sidewalk Condition,145
+11418,2026,Street Condition,545
+11418,2026,Water Maintenance,135
+11419,2026,Air Quality,22
+11419,2026,Dirty Condition,440
+11419,2026,Illegal Dumping,229
+11419,2026,Indoor Air Quality,9
+11419,2026,Lead,52
+11419,2026,Noise,114
+11419,2026,Noise - Residential,3081
+11419,2026,Noise - Street/Sidewalk,820
+11419,2026,Noise - Vehicle,705
+11419,2026,Rodent,71
+11419,2026,Sidewalk Condition,148
+11419,2026,Street Condition,753
+11419,2026,Water Maintenance,85
+11420,2026,Air Quality,21
+11420,2026,Dirty Condition,362
+11420,2026,Illegal Dumping,293
+11420,2026,Indoor Air Quality,16
+11420,2026,Lead,76
+11420,2026,Noise,93
+11420,2026,Noise - Residential,3138
+11420,2026,Noise - Street/Sidewalk,1060
+11420,2026,Noise - Vehicle,498
+11420,2026,Rodent,65
+11420,2026,Sidewalk Condition,130
+11420,2026,Street Condition,1434
+11420,2026,Water Maintenance,85
+11421,2026,Air Quality,7
+11421,2026,Dirty Condition,192
+11421,2026,Illegal Dumping,175
+11421,2026,Indoor Air Quality,14
+11421,2026,Lead,36
+11421,2026,Noise,70
+11421,2026,Noise - Residential,1956
+11421,2026,Noise - Street/Sidewalk,333
+11421,2026,Noise - Vehicle,89
+11421,2026,Rodent,28
+11421,2026,Sidewalk Condition,90
+11421,2026,Street Condition,853
+11421,2026,Water Maintenance,79
+11422,2026,Air Quality,7
+11422,2026,Dirty Condition,162
+11422,2026,Illegal Dumping,206
+11422,2026,Indoor Air Quality,8
+11422,2026,Lead,22
+11422,2026,Noise,76
+11422,2026,Noise - Residential,784
+11422,2026,Noise - Street/Sidewalk,72
+11422,2026,Noise - Vehicle,68
+11422,2026,Rodent,19
+11422,2026,Sidewalk Condition,82
+11422,2026,Street Condition,1024
+11422,2026,Water Maintenance,60
+11423,2026,Air Quality,23
+11423,2026,Dirty Condition,179
+11423,2026,Illegal Dumping,233
+11423,2026,Indoor Air Quality,35
+11423,2026,Lead,36
+11423,2026,Noise,119
+11423,2026,Noise - Residential,837
+11423,2026,Noise - Street/Sidewalk,241
+11423,2026,Noise - Vehicle,160
+11423,2026,Rodent,32
+11423,2026,Sidewalk Condition,72
+11423,2026,Street Condition,844
+11423,2026,Water Maintenance,89
+11426,2026,Air Quality,9
+11426,2026,Dirty Condition,90
+11426,2026,Illegal Dumping,43
+11426,2026,Indoor Air Quality,4
+11426,2026,Lead,28
+11426,2026,Noise,35
+11426,2026,Noise - Residential,268
+11426,2026,Noise - Street/Sidewalk,40
+11426,2026,Noise - Vehicle,28
+11426,2026,Rodent,32
+11426,2026,Sidewalk Condition,96
+11426,2026,Street Condition,353
+11426,2026,Water Maintenance,52
+11427,2026,Air Quality,9
+11427,2026,Dirty Condition,78
+11427,2026,Illegal Dumping,51
+11427,2026,Indoor Air Quality,12
+11427,2026,Lead,26
+11427,2026,Noise,45
+11427,2026,Noise - Residential,416
+11427,2026,Noise - Street/Sidewalk,30
+11427,2026,Noise - Vehicle,26
+11427,2026,Rodent,12
+11427,2026,Sidewalk Condition,112
+11427,2026,Street Condition,561
+11427,2026,Water Maintenance,44
+11428,2026,Air Quality,11
+11428,2026,Dirty Condition,121
+11428,2026,Illegal Dumping,116
+11428,2026,Indoor Air Quality,7
+11428,2026,Lead,29
+11428,2026,Noise,67
+11428,2026,Noise - Residential,680
+11428,2026,Noise - Street/Sidewalk,168
+11428,2026,Noise - Vehicle,71
+11428,2026,Rodent,20
+11428,2026,Sidewalk Condition,100
+11428,2026,Street Condition,303
+11428,2026,Water Maintenance,38
+11429,2026,Air Quality,6
+11429,2026,Dirty Condition,156
+11429,2026,Illegal Dumping,212
+11429,2026,Indoor Air Quality,5
+11429,2026,Lead,43
+11429,2026,Noise,33
+11429,2026,Noise - Residential,1257
+11429,2026,Noise - Street/Sidewalk,111
+11429,2026,Noise - Vehicle,78
+11429,2026,Rodent,28
+11429,2026,Sidewalk Condition,87
+11429,2026,Street Condition,1079
+11429,2026,Water Maintenance,74
+11430,2026,Dirty Condition,2
+11430,2026,Illegal Dumping,6
+11430,2026,Indoor Air Quality,3
+11430,2026,Noise,1
+11430,2026,Noise - Residential,3
+11430,2026,Noise - Street/Sidewalk,3
+11430,2026,Noise - Vehicle,3
+11430,2026,Rodent,1
+11430,2026,Street Condition,80
+11430,2026,Water Maintenance,1
+11432,2026,Air Quality,20
+11432,2026,Dirty Condition,491
+11432,2026,Illegal Dumping,281
+11432,2026,Indoor Air Quality,64
+11432,2026,Lead,55
+11432,2026,Noise,140
+11432,2026,Noise - Residential,2263
+11432,2026,Noise - Street/Sidewalk,533
+11432,2026,Noise - Vehicle,4083
+11432,2026,Rodent,142
+11432,2026,Sidewalk Condition,172
+11432,2026,Street Condition,982
+11432,2026,Water Maintenance,118
+11433,2026,Air Quality,14
+11433,2026,Dirty Condition,349
+11433,2026,Illegal Dumping,423
+11433,2026,Indoor Air Quality,33
+11433,2026,Lead,33
+11433,2026,Noise,99
+11433,2026,Noise - Residential,1106
+11433,2026,Noise - Street/Sidewalk,2725
+11433,2026,Noise - Vehicle,99
+11433,2026,Rodent,67
+11433,2026,Sidewalk Condition,112
+11433,2026,Street Condition,898
+11433,2026,Water Maintenance,107
+11434,2026,Air Quality,33
+11434,2026,Dirty Condition,266
+11434,2026,Illegal Dumping,346
+11434,2026,Indoor Air Quality,31
+11434,2026,Lead,71
+11434,2026,Noise,106
+11434,2026,Noise - Residential,1356
+11434,2026,Noise - Street/Sidewalk,512
+11434,2026,Noise - Vehicle,259
+11434,2026,Rodent,79
+11434,2026,Sidewalk Condition,144
+11434,2026,Street Condition,1560
+11434,2026,Water Maintenance,156
+11435,2026,Air Quality,9
+11435,2026,Dirty Condition,514
+11435,2026,Illegal Dumping,306
+11435,2026,Indoor Air Quality,73
+11435,2026,Lead,70
+11435,2026,Noise,146
+11435,2026,Noise - Residential,2924
+11435,2026,Noise - Street/Sidewalk,645
+11435,2026,Noise - Vehicle,180
+11435,2026,Rodent,90
+11435,2026,Sidewalk Condition,132
+11435,2026,Street Condition,735
+11435,2026,Water Maintenance,145
+11436,2026,Air Quality,8
+11436,2026,Dirty Condition,157
+11436,2026,Illegal Dumping,155
+11436,2026,Indoor Air Quality,5
+11436,2026,Lead,31
+11436,2026,Noise,46
+11436,2026,Noise - Residential,1163
+11436,2026,Noise - Street/Sidewalk,214
+11436,2026,Noise - Vehicle,85
+11436,2026,Rodent,50
+11436,2026,Sidewalk Condition,50
+11436,2026,Street Condition,389
+11436,2026,Water Maintenance,55
+11691,2026,Air Quality,9
+11691,2026,Dirty Condition,353
+11691,2026,Illegal Dumping,137
+11691,2026,Indoor Air Quality,100
+11691,2026,Lead,15
+11691,2026,Noise,206
+11691,2026,Noise - Residential,2769
+11691,2026,Noise - Street/Sidewalk,605
+11691,2026,Noise - Vehicle,96
+11691,2026,Rodent,62
+11691,2026,Sidewalk Condition,85
+11691,2026,Street Condition,1078
+11691,2026,Water Maintenance,95
+11692,2026,Air Quality,6
+11692,2026,Dirty Condition,63
+11692,2026,Illegal Dumping,47
+11692,2026,Indoor Air Quality,61
+11692,2026,Lead,5
+11692,2026,Noise,70
+11692,2026,Noise - Residential,607
+11692,2026,Noise - Street/Sidewalk,269
+11692,2026,Noise - Vehicle,8
+11692,2026,Rodent,16
+11692,2026,Sidewalk Condition,11
+11692,2026,Street Condition,310
+11692,2026,Water Maintenance,45
+11693,2026,Air Quality,11
+11693,2026,Dirty Condition,64
+11693,2026,Illegal Dumping,42
+11693,2026,Indoor Air Quality,8
+11693,2026,Lead,13
+11693,2026,Noise,112
+11693,2026,Noise - Residential,282
+11693,2026,Noise - Street/Sidewalk,219
+11693,2026,Noise - Vehicle,51
+11693,2026,Rodent,22
+11693,2026,Sidewalk Condition,28
+11693,2026,Street Condition,185
+11693,2026,Water Maintenance,9
+11694,2026,Air Quality,14
+11694,2026,Dirty Condition,72
+11694,2026,Illegal Dumping,54
+11694,2026,Indoor Air Quality,24
+11694,2026,Lead,33
+11694,2026,Noise,64
+11694,2026,Noise - Residential,583
+11694,2026,Noise - Street/Sidewalk,519
+11694,2026,Noise - Vehicle,35
+11694,2026,Rodent,48
+11694,2026,Sidewalk Condition,63
+11694,2026,Street Condition,530
+11694,2026,Water Maintenance,31
+11695,2026,Noise - Street/Sidewalk,1
+11695,2026,Street Condition,2
+11697,2026,Dirty Condition,3
+11697,2026,Lead,2
+11697,2026,Noise,6
+11697,2026,Noise - Residential,2
+11697,2026,Noise - Street/Sidewalk,1
+11697,2026,Noise - Vehicle,1
+11697,2026,Rodent,1
+11697,2026,Sidewalk Condition,2
+11697,2026,Street Condition,53
+11697,2026,Water Maintenance,1
+12345,2026,Noise - Residential,1

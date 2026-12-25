@@ -2,7 +2,7 @@
 
 Reads  data/raw/311.csv, mta_subway_boro.csv, parks_inspections.csv, parks_sites.csv,
        modzcta.geojson (NYC Health ZIP outlines, dissolved into borough shapes)
-       data/housing_summary.csv (violation counts), data/zip_areas.csv (NYC Health names, population)
+       data/housing_summary.csv (violation counts), data/311_by_zip.csv (calls by ZIP, year and type), data/zip_areas.csv (NYC Health names, population)
 Writes docs/data/site.json, boroughs.geojson, zips.geojson
 """
 import json
@@ -56,6 +56,21 @@ def calls():
             "monthly": [[int(v) for v in x[x.year == y].groupby("m").n.sum().reindex(range(1, 12), fill_value=0)] for y in YEARS],
             "types": {t: [int(r[y]) for y in YEARS] for t, r in types.loc[b].iterrows()},
         }
+    return out
+
+
+def calls_by_zip():
+    """Calls per ZIP area. A year that is not in the file stays None, never zero."""
+    d = pd.read_csv(ROOT / "data/311_by_zip.csv", dtype={"zip": str})
+    d["area"] = d.zip.map(zip_area_lookup())
+    print("311 by ZIP covers", sorted(d.year.unique().tolist()), "| calls with no usable ZIP:", int(d[d.area.isna()].n.sum()), "of", int(d.n.sum()))
+    d = d[d.type != "Water Maintenance"]
+    have = set(d.year)
+    out = {}
+    for z, g in d.groupby("area"):
+        t = g.groupby(["type", "year"]).n.sum()
+        out[z] = {"total": [int(g[g.year == y].n.sum()) if y in have else None for y in YEARS],
+                  "types": {k: [int(t.get((k, y), 0)) if y in have else None for y in YEARS] for k in sorted(set(g.type))}}
     return out
 
 
@@ -148,6 +163,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     areas = pd.read_csv(ROOT / "data/zip_areas.csv", dtype={"zip": str}).set_index("zip", drop=False)
     (h, zips), c, s, (p, sites) = housing(areas), calls(), subway(), parks()
+    for z, v in calls_by_zip().items():
+        zips[z]["calls"] = v
     data = {"years": YEARS, "boroughs": {b: {
         "population": POPULATION[b], "housing": h[b], "calls": c[b], "subway": s[b], "parks": p[b]} for b in BOROUGHS},
         "zips": zips, "sites": sites}

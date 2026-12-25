@@ -27,7 +27,7 @@
       changeNote: "Change in the number of housing code violations, 2025 to 2026.",
       value: (b, y) => 1000 * B[b].housing.total[y] / B[b].population, change: (b) => ratio(B[b].housing.total), fmt: (v) => v.toFixed(0), cfmt: signed,
       fact: "per 1,000 residents", ends: ["Fewer violations", "More violations"], cends: ["Fewer violations", "More violations"] },
-    calls: { tab: "311 calls", good: -1, short: "311 calls", note: "Quality-of-life complaints per 1,000 residents, January 1 to November 15.",
+    calls: { tab: "311 calls", good: -1, short: "311 calls", note: "Quality-of-life complaints per 1,000 residents, January 1 to November 15. Choose a borough, then a neighborhood.",
       changeNote: "Change in quality-of-life complaints, 2025 to 2026.",
       value: (b, y) => 1000 * B[b].calls.total[y] / B[b].population, change: (b) => ratio(B[b].calls.total), fmt: (v) => v.toFixed(0), cfmt: signed,
       fact: "per 1,000 residents", ends: ["Fewer calls", "More calls"], cends: ["Fewer calls", "More calls"],
@@ -51,10 +51,23 @@
   // Checked for colorblind separation: green, ochre and clay stay distinct.
   const RATING = [["All acceptable", "#00795c"], ["Mixed", "#e3a21a"], ["None acceptable", "#b8391f"]];
 
-  const zipRate = (z, y) => 1000 * Z[z].total[y] / Z[z].population;
-  // A percentage change means little on a handful of violations, so small ZIP areas get none.
-  const zipChange = (z) => (Z[z].total[0] >= 100 ? ratio(Z[z].total) : null);
-  const zipColor = { rate: d3.scaleSqrt([0, d3.max(Object.keys(Z), (z) => Math.max(zipRate(z, 0), zipRate(z, 1)))], [0, 1]), change: d3.scaleLinear([-0.4, 0.4], [0, 1]).clamp(true) };
+  // Layers with figures by ZIP area. Pairs are [2025, 2026]; a year we lack is null.
+  const allZips = Object.keys(Z);
+  const ZIPS = {
+    housing: { pair: (z) => Z[z].total, many: "Most violations", unit: "violations per 1,000 residents" },
+    calls: { pair: (z) => Z[z].calls?.total ?? [null, null], many: "Most calls", unit: "calls per 1,000 residents" },
+  };
+  const zipRate = (m, z, y) => { const n = ZIPS[m].pair(z)[y]; return n == null ? null : 1000 * n / Z[z].population; };
+  // A percentage change means little on a handful of records, so small ZIP areas get none.
+  const zipChange = (m, z) => { const p = ZIPS[m].pair(z); return p[0] >= 100 && p[1] != null ? ratio(p) : null; };
+  const zipChangeColor = d3.scaleLinear([-0.4, 0.4], [0, 1]).clamp(true);
+  for (const [m, M] of Object.entries(ZIPS)) {
+    const has = [0, 1].map((y) => allZips.some((z) => M.pair(z)[y] != null));
+    M.has = (view) => (view === "change" ? has[0] && has[1] : has[+view]);
+    // Top out at the 98th percentile so one extreme area does not wash out the rest.
+    const all = d3.sort(allZips.flatMap((z) => [zipRate(m, z, 0), zipRate(m, z, 1)]).filter((v) => v != null));
+    M.color = (m === "housing" ? d3.scaleSqrt([0, d3.quantile(all, 0.98)], [0, 1]) : d3.scaleLinear([d3.quantile(all, 0.02), d3.quantile(all, 0.98)], [0, 1])).clamp(true);
+  }
 
   const state = { layer: "overall", view: "1", selected: null, zip: null, weights: { housing: 5, calls: 5, subway: 5, parks: 5 } };
 
@@ -177,13 +190,13 @@
     boro.filter(".on").raise();
     label.select(".l1").text((b) => b);
     label.select(".l2").text((b) => { const v = val(b); return v == null ? "" : fmt(v); });
-    // Housing is known for every ZIP area. Other layers show the outlines once a borough is chosen.
-    const byZip = state.layer === "housing";
-    const zv = (z) => (change ? zipChange(z) : zipRate(z, +state.view));
+    // Shade ZIP areas where this layer and year have them. Otherwise show the outlines once a borough is chosen.
+    const m = state.layer, byZip = !!ZIPS[m]?.has(state.view);
+    const zv = (z) => (change ? zipChange(m, z) : zipRate(m, z, +state.view));
     const zipText = (z) => {
       if (!byZip) return "Choose for neighborhood details";
       const v = zv(z);
-      return v == null ? "Too few violations to compare" : change ? `${signed(v)} from 2025` : `${v.toFixed(0)} violations per 1,000 residents`;
+      return v == null ? "Too few to compare" : change ? `${signed(v)} from 2025` : `${v.toFixed(0)} ${ZIPS[m].unit}`;
     };
     const away = (b) => state.selected && b !== state.selected;
     boro.classed("away", (f) => away(f.properties.name));
@@ -192,7 +205,7 @@
       .classed("away", (f) => away(Z[f.properties.zip].borough))
       .classed("on", (f) => f.properties.zip === state.zip)
       .classed("outline", !byZip)
-      .attr("fill", (f) => { if (!byZip) return "transparent"; const v = zv(f.properties.zip); return v == null ? "#c9c8bb" : change ? DIV(zipColor.change(v)) : CLAY(zipColor.rate(v)); })
+      .attr("fill", (f) => { if (!byZip) return "transparent"; const v = zv(f.properties.zip); return v == null ? "#c9c8bb" : change ? DIV(zipChangeColor(v)) : CLAY(ZIPS[m].color(v)); })
       .attr("aria-label", (f) => `${f.properties.zip}, ${zipName(f.properties.zip)}: ${zipText(f.properties.zip)}`)
       .on("mousemove", (e, f) => tip(e, `${f.properties.zip} ${zipName(f.properties.zip)}`, zipText(f.properties.zip)));
     zip.filter(".on").raise();
@@ -204,7 +217,7 @@
       const y = +state.view;
       site.attr("display", (d) => (d[5 + 2 * y] ? null : "none")).attr("fill", (d) => RATING[rating(d, y)][1]);
     }
-    $("layer-note").textContent = change ? L.changeNote : L.note;
+    $("layer-note").textContent = (change ? L.changeNote : L.note) + (ZIPS[m] && !byZip ? " Neighborhood figures cover 2026 only." : "");
     const ends = change ? L.cends : L.ends;
     const none = el("i"); none.style.background = "#c9c8bb";
     $("legend").replaceChildren(...(dots
@@ -231,29 +244,32 @@
           el("span", { className: "n", textContent: i + 1 }), el("span", { className: "nm", textContent: b }),
           el("span", { className: "sc", textContent: (change ? L.cfmt : L.fmt)(v(b)) }), el("span", { className: "bar" }, bar)));
       })));
-    if (state.layer === "housing") side.append(zipList(Object.keys(Z), "city"));
+    if (ZIPS[state.layer]?.has(state.view)) side.append(zipList(allZips, "city"));
   }
 
   const zipName = (z) => Z[z].name.replaceAll("/", ", ");
   function zipList(zips, where) {
     const change = state.view === "change", y = change ? 1 : +state.view;
-    const v = (z) => (change ? zipChange(z) : zipRate(z, y));
+    const m = state.layer, v = (z) => (change ? zipChange(m, z) : zipRate(m, z, y));
     const top = d3.sort(zips.filter((z) => v(z) != null), (z) => -v(z)).slice(0, 8);
-    return el("div", { className: "chart" }, el("h3", { textContent: `${change ? "Biggest increases" : "Most violations"} in the ${where}` }),
+    return el("div", { className: "chart" }, el("h3", { textContent: `${change ? "Biggest increases" : ZIPS[m].many} in the ${where}` }),
       el("p", { className: "sub", textContent: change ? "Change from 2025, by ZIP area" : `Per 1,000 residents in ${data.years[y]}, by ZIP area` }),
       el("ol", { className: "rank zips" }, ...top.map((z) => el("li", {}, el("button", { type: "button", onclick: () => selectZip(z) },
         el("span", { className: "n", textContent: z }), el("span", { className: "nm", textContent: zipName(z) }),
         el("span", { className: "sc", textContent: change ? signed(v(z)) : v(z).toFixed(0) }))))));
   }
 
+  const plainType = (k) => (k === "Noise" ? "other noise" : k.replace(/^Noise - (.*)$/, "$1 noise").toLowerCase());
   const parksIn = (z) => {
     const s = data.sites.filter((d) => d[8] === z);
     return { sites: s.length, ok: [0, 1].map((y) => d3.sum(s, (d) => d[4 + 2 * y])), n: [0, 1].map((y) => d3.sum(s, (d) => d[5 + 2 * y])) };
   };
 
   function drawZip(side, z) {
-    const a = Z[z], b = a.borough, c = zipChange(z), p = parksIn(z);
-    const place = d3.sort(Object.keys(Z), (q) => -zipRate(q, 1)).indexOf(z) + 1;
+    const a = Z[z], b = a.borough, c = zipChange("housing", z), p = parksIn(z);
+    const rank = (m) => `Ranks ${1 + allZips.filter((q) => zipRate(m, q, 1) > zipRate(m, z, 1)).length} of ${allZips.length} ZIP areas, where 1 has the most.`;
+    const calls = a.calls, callChange = zipChange("calls", z), called = zipRate("calls", z, 1);
+    const topTypes = calls ? d3.sort(Object.entries(calls.types), (d) => -d[1][1]).slice(0, 3) : [];
     const row = (k, v, note, right) => el("div", { className: "fact still" }, el("span", { className: "k", textContent: k }), el("span", { className: "v", textContent: v }), el("small", { textContent: note }), el("small", { textContent: right }));
     const count = (k, key, note) => row(k, int(a[key][1]), note, `${int(a[key][0])} in 2025`);
     const share = (y) => (p.n[y] ? d3.format(".0%")(p.ok[y] / p.n[y]) : "none rated");
@@ -262,15 +278,18 @@
       el("h2", { textContent: zipName(z) }),
       el("p", { className: "sub", textContent: `ZIP ${z}, ${b}. About ${int(a.population)} residents.` }),
       el("h3", { className: "group", textContent: "In this neighborhood" }),
-      row("Housing violations", zipRate(z, 1).toFixed(0), "per 1,000 residents", `${b}: ${LAYERS.housing.value(b, 1).toFixed(0)}`),
-      el("p", { className: "sub", textContent: `Ranks ${place} of ${Object.keys(Z).length} ZIP areas, where 1 has the most.` }),
+      row("Housing violations", zipRate("housing", z, 1).toFixed(0), "per 1,000 residents", `${b}: ${LAYERS.housing.value(b, 1).toFixed(0)}`),
+      el("p", { className: "sub", textContent: rank("housing") }),
       row("All violations", int(a.total[1]), c == null ? "too few for a percentage" : `${signed(c)} from 2025`, `${int(a.total[0])} in 2025`),
       count("Immediately hazardous", "C", "Class C"),
       count("Rent-impairing", "impairing", "can allow a tenant to withhold rent"),
+      ...(called == null ? [] : [
+        row("311 calls", called.toFixed(0), callChange == null ? "per 1,000 residents" : `per 1,000 residents, ${signed(callChange)} from 2025`, `${b}: ${LAYERS.calls.value(b, 1).toFixed(0)}`),
+        el("p", { className: "sub", textContent: `${rank("calls")} Top complaints: ${topTypes.map(([k, n]) => `${plainType(k)} (${d3.format(".0%")(n[1] / calls.total[1])})`).join(", ")}.` })]),
       p.sites ? row("Parks", share(1), `${p.ok[1]} of ${p.n[1]} inspections acceptable`, p.n[0] ? `${share(0)} in 2025` : "none rated in 2025")
         : row("Parks", "No data", "no rated inspections here", `${b}: ${pct(B[b].parks.share[1])}`),
       el("h3", { className: "group", textContent: `Known only for all of ${b}` }),
-      ...["calls", "subway"].map((m) => row(LAYERS[m].short, LAYERS[m].fmt(LAYERS[m].value(b, 1)), LAYERS[m].fact, `${LAYERS[m].cfmt(LAYERS[m].change(b))} from 2025`)));
+      ...(called == null ? ["calls", "subway"] : ["subway"]).map((m) => row(LAYERS[m].short, LAYERS[m].fmt(LAYERS[m].value(b, 1)), LAYERS[m].fact, `${LAYERS[m].cfmt(LAYERS[m].change(b))} from 2025`)));
   }
 
   function hoodPicker(b) {
@@ -300,7 +319,10 @@
       const h = B[b].housing;
       kids.push(el("p", { className: "sub after", textContent: `${int(h.total[1])} violations in 2026. ${pct(h.C[1] / h.total[1])} were immediately hazardous and ${pct(h.impairing[1] / h.total[1])} were rent-impairing, against ${pct(h.C[0] / h.total[0])} and ${pct(h.impairing[0] / h.total[0])} in 2025.` }),
         zipList(Object.keys(Z).filter((z) => Z[z].borough === b), "borough"));
-    } else kids.push(hoodPicker(b));
+    } else {
+      if (ZIPS[state.layer]?.has(state.view)) kids.push(zipList(allZips.filter((z) => Z[z].borough === b), "borough"));
+      kids.push(hoodPicker(b));
+    }
     side.replaceChildren(...kids);
   }
 
