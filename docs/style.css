@@ -103,6 +103,9 @@ main { padding: 36px 24px 72px; background: linear-gradient(var(--cream), #e9efd
 .weight input::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
 .weight input::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
 .ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+.score { font-size: 15px; } .score b { font-size: 34px; line-height: 1.1; letter-spacing: -.02em; }
+.part { display: grid; grid-template-columns: 130px 1fr 30px; gap: 10px; align-items: center; font-size: 14px; margin-top: 5px; }
+.part .v { text-align: right; font-variant-numeric: tabular-nums; } .part.off { opacity: .45; }
 .group { font-size: 14px; margin: 16px 0 6px; color: var(--accent); }
 .pick { display: block; font-weight: 700; margin-bottom: 6px; }
 .chart select { width: 100%; font: inherit; color: inherit; padding: 8px; border: 1px solid var(--edge); border-radius: 4px; background: var(--card); }

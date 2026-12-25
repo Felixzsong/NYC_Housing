@@ -71,6 +71,27 @@
 
   const state = { layer: "overall", view: "1", selected: null, zip: null, weights: { housing: 5, calls: 5, subway: 5, parks: 5 } };
 
+  // Neighborhood points: where a ZIP area ranks among all of them, 100 being the best. Ranks, unlike
+  // the raw figures, are not stretched by one extreme area. Subway has no ZIP figures, so it is left out.
+  const parksIn = d3.rollup(data.sites.filter((d) => d[8]), (s) => ({ sites: s.length,
+    ok: [0, 1].map((y) => d3.sum(s, (d) => d[4 + 2 * y])), n: [0, 1].map((y) => d3.sum(s, (d) => d[5 + 2 * y])) }), (d) => d[8]);
+  const noParks = { sites: 0, ok: [0, 0], n: [0, 0] };
+  // Many ZIP areas have few inspections, or none. Adding five at the borough's average keeps those from landing at 0 or 100 by luck.
+  const parksEstimate = (z) => { const p = parksIn.get(z) ?? noParks; return (p.ok[1] + 5 * B[Z[z].borough].parks.share[1]) / (p.n[1] + 5); };
+  const ZIP_MEASURES = ["housing", "calls", "parks"];
+  const zipPoints = Object.fromEntries(ZIP_MEASURES.map((m) => {
+    const v = (z) => (m === "parks" ? parksEstimate(z) : -zipRate(m, z, 1));   // higher is better
+    const all = allZips.map(v);
+    return [m, Object.fromEntries(allZips.map((z) => {
+      const below = all.filter((x) => x < v(z)).length, same = all.filter((x) => x === v(z)).length - 1;
+      return [z, 100 * (below + same / 2) / (all.length - 1)];
+    }))];
+  }));
+  function zipScores() {
+    const total = d3.sum(ZIP_MEASURES, (m) => state.weights[m]);
+    return total ? Object.fromEntries(allZips.map((z) => [z, d3.sum(ZIP_MEASURES, (m) => state.weights[m] * zipPoints[m][z]) / total])) : null;
+  }
+
   function scores() {
     const parts = {};
     for (const k of MEASURES) {
@@ -192,8 +213,10 @@
     label.select(".l2").text((b) => { const v = val(b); return v == null ? "" : fmt(v); });
     // Shade ZIP areas where this layer and year have them. Otherwise show the outlines once a borough is chosen.
     const m = state.layer, byZip = !!ZIPS[m]?.has(state.view);
+    const zs = m === "overall" && state.selected ? zipScores() : null;
     const zv = (z) => (change ? zipChange(m, z) : zipRate(m, z, +state.view));
     const zipText = (z) => {
+      if (zs) return `Scores ${Math.round(zs[z])} out of 100`;
       if (!byZip) return "Choose for neighborhood details";
       const v = zv(z);
       return v == null ? "Too few to compare" : change ? `${signed(v)} from 2025` : `${v.toFixed(0)} ${ZIPS[m].unit}`;
@@ -204,8 +227,8 @@
     zip.attr("display", (f) => (byZip || Z[f.properties.zip].borough === state.selected ? null : "none"))
       .classed("away", (f) => away(Z[f.properties.zip].borough))
       .classed("on", (f) => f.properties.zip === state.zip)
-      .classed("outline", !byZip)
-      .attr("fill", (f) => { if (!byZip) return "transparent"; const v = zv(f.properties.zip); return v == null ? "#c9c8bb" : change ? DIV(zipChangeColor(v)) : CLAY(ZIPS[m].color(v)); })
+      .classed("outline", !byZip && !zs)
+      .attr("fill", (f) => { if (zs) return GREEN(zs[f.properties.zip] / 100); if (!byZip) return "transparent"; const v = zv(f.properties.zip); return v == null ? "#c9c8bb" : change ? DIV(zipChangeColor(v)) : CLAY(ZIPS[m].color(v)); })
       .attr("aria-label", (f) => `${f.properties.zip}, ${zipName(f.properties.zip)}: ${zipText(f.properties.zip)}`)
       .on("mousemove", (e, f) => tip(e, `${f.properties.zip} ${zipName(f.properties.zip)}`, zipText(f.properties.zip)));
     zip.filter(".on").raise();
@@ -218,6 +241,7 @@
       site.attr("display", (d) => (d[5 + 2 * y] ? null : "none")).attr("fill", (d) => RATING[rating(d, y)][1]);
     }
     $("layer-note").textContent = (change ? L.changeNote : L.note) + (ZIPS[m] && !byZip ? " Neighborhood figures cover 2026 only." : "");
+    if (zs) $("layer-note").textContent = `Neighborhood scores for 2026, compared with all ${allZips.length} ZIP areas. Subway is left out.`;
     const ends = change ? L.cends : L.ends;
     const none = el("i"); none.style.background = "#c9c8bb";
     $("legend").replaceChildren(...(dots
@@ -260,13 +284,24 @@
   }
 
   const plainType = (k) => (k === "Noise" ? "other noise" : k.replace(/^Noise - (.*)$/, "$1 noise").toLowerCase());
-  const parksIn = (z) => {
-    const s = data.sites.filter((d) => d[8] === z);
-    return { sites: s.length, ok: [0, 1].map((y) => d3.sum(s, (d) => d[4 + 2 * y])), n: [0, 1].map((y) => d3.sum(s, (d) => d[5 + 2 * y])) };
-  };
+
+  function scoreRows(z) {
+    const zs = zipScores();
+    if (!zs) return [el("p", { className: "sub", textContent: "Turn up housing, 311 or parks below for a neighborhood score." })];
+    const place = (zips) => 1 + zips.filter((q) => zs[q] > zs[z]).length;
+    const b = Z[z].borough, near = allZips.filter((q) => Z[q].borough === b);
+    return [
+      el("p", { className: "score" }, el("b", { textContent: Math.round(zs[z]) }), " out of 100"),
+      el("p", { className: "sub", textContent: `Number ${place(near)} of ${near.length} in ${b} and ${place(allZips)} of ${allZips.length} citywide, for your priorities.` }),
+      ...ZIP_MEASURES.map((m) => {
+        const bar = el("i"); bar.style.width = `${zipPoints[m][z]}%`;
+        return el("div", { className: `part${state.weights[m] ? "" : " off"}` }, el("span", { textContent: LAYERS[m].short }), el("span", { className: "bar" }, bar),
+          el("span", { className: "v", textContent: state.weights[m] ? Math.round(zipPoints[m][z]) : "Off" }));
+      })];
+  }
 
   function drawZip(side, z) {
-    const a = Z[z], b = a.borough, c = zipChange("housing", z), p = parksIn(z);
+    const a = Z[z], b = a.borough, c = zipChange("housing", z), p = parksIn.get(z) ?? noParks;
     const rank = (m) => `Ranks ${1 + allZips.filter((q) => zipRate(m, q, 1) > zipRate(m, z, 1)).length} of ${allZips.length} ZIP areas, where 1 has the most.`;
     const calls = a.calls, callChange = zipChange("calls", z), called = zipRate("calls", z, 1);
     const topTypes = calls ? d3.sort(Object.entries(calls.types), (d) => -d[1][1]).slice(0, 3) : [];
@@ -277,6 +312,7 @@
       el("button", { type: "button", className: "link", textContent: `Back to ${b}`, onclick: () => selectZip(null) }),
       el("h2", { textContent: zipName(z) }),
       el("p", { className: "sub", textContent: `ZIP ${z}, ${b}. About ${int(a.population)} residents.` }),
+      ...scoreRows(z),
       el("h3", { className: "group", textContent: "In this neighborhood" }),
       row("Housing violations", zipRate("housing", z, 1).toFixed(0), "per 1,000 residents", `${b}: ${LAYERS.housing.value(b, 1).toFixed(0)}`),
       el("p", { className: "sub", textContent: rank("housing") }),
@@ -290,6 +326,16 @@
         : row("Parks", "No data", "no rated inspections here", `${b}: ${pct(B[b].parks.share[1])}`),
       el("h3", { className: "group", textContent: `Known only for all of ${b}` }),
       ...(called == null ? ["calls", "subway"] : ["subway"]).map((m) => row(LAYERS[m].short, LAYERS[m].fmt(LAYERS[m].value(b, 1)), LAYERS[m].fact, `${LAYERS[m].cfmt(LAYERS[m].change(b))} from 2025`)));
+  }
+
+  function bestList(b) {
+    const zs = zipScores();
+    if (!zs) return el("p", { className: "sub after", textContent: "Turn up housing, 311 or parks below to score neighborhoods." });
+    const top = d3.sort(allZips.filter((z) => Z[z].borough === b), (z) => -zs[z]).slice(0, 8);
+    return el("div", { className: "chart" }, el("h3", { textContent: `Best neighborhoods in ${b === "Bronx" ? "the Bronx" : b}` }),
+      el("p", { className: "sub", textContent: "Score out of 100 for your priorities, by ZIP area" }),
+      el("ol", { className: "rank zips" }, ...top.map((z) => el("li", {}, el("button", { type: "button", onclick: () => selectZip(z) },
+        el("span", { className: "n", textContent: z }), el("span", { className: "nm", textContent: zipName(z) }), el("span", { className: "sc", textContent: Math.round(zs[z]) }))))));
   }
 
   function hoodPicker(b) {
@@ -321,6 +367,7 @@
         zipList(Object.keys(Z).filter((z) => Z[z].borough === b), "borough"));
     } else {
       if (ZIPS[state.layer]?.has(state.view)) kids.push(zipList(allZips.filter((z) => Z[z].borough === b), "borough"));
+      if (state.layer === "overall") kids.push(bestList(b));
       kids.push(hoodPicker(b));
     }
     side.replaceChildren(...kids);
