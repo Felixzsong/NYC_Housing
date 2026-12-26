@@ -3,7 +3,7 @@
 Reads  data/raw/311.csv, mta_subway_boro.csv, parks_inspections.csv, parks_sites.csv,
        modzcta.geojson (NYC Health ZIP outlines, dissolved into borough shapes)
        data/housing_summary.csv (violation counts), data/311_by_zip.csv (calls by ZIP, year and type), data/zip_areas.csv (NYC Health names, population),
-       data/commute.json (from build_commute.py)
+       data/commute.json (from build_commute.py), data/rent_by_zip.csv (Zillow ZORI, November)
 Writes docs/data/site.json, boroughs.geojson, zips.geojson
 """
 import json
@@ -169,6 +169,10 @@ def main():
     commute = json.loads((ROOT / "data/commute.json").read_text())
     for z in zips:
         zips[z]["commute"] = commute["zips"][z]
+    rent = pd.read_csv(ROOT / "data/rent_by_zip.csv", dtype={"zip": str}).set_index("zip")
+    for z in zips:   # where NYC Health merges ZIP codes, the main one stands for the area; no figure stays None
+        zips[z]["rent"] = [None if pd.isna(v) else int(v) for v in rent.loc[z]] if z in rent.index else [None, None]
+    print("ZIP areas without a rent:", sum(v["rent"][1] is None for v in zips.values()))
     data = {"years": YEARS, "boroughs": {b: {
         "population": POPULATION[b], "housing": h[b], "calls": c[b], "subway": s[b], "parks": p[b]} for b in BOROUGHS},
         "zips": zips, "sites": sites, "jobs": commute["destinations"]}

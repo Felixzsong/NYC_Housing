@@ -22,13 +22,22 @@
   // The average over a borough's ZIP areas, weighted by where people live.
   const job = () => data.jobs[state.work].replace(/ \(.*/, "");
   const commuteTo = (b) => { const zs = Object.values(Z).filter((z) => z.borough === b); return d3.sum(zs, (z) => z.population * z.commute[state.work]) / d3.sum(zs, (z) => z.population); };
-  // Commute has a single, current figure, so it ignores the year buttons.
+  const money = (v) => `$${d3.format(",.0f")(v)}`;
+  const rentOf = (z) => Z[z].rent[1];
+  const rentIn = (b) => { const zs = Object.values(Z).filter((z) => z.borough === b && z.rent[1] != null); return d3.sum(zs, (z) => z.population * z.rent[1]) / d3.sum(zs, (z) => z.population); };
+  // The rent slider runs from RENT.min to RENT.max; its last stop means any price.
+  const RENT = { min: 2000, max: 6000, step: 100 };
+  const budgetSet = () => state.budget < RENT.max;
+  const fits = (z) => !budgetSet() || (rentOf(z) != null && rentOf(z) <= state.budget);
+  // Rent and commute have a single, current figure, so they ignore the year buttons.
   const view = () => (LAYERS[state.layer].noChange ? "1" : state.view);
 
   // good: which direction is better. value(b, y): y is 0 for 2025, 1 for 2026.
   const LAYERS = {
     overall: { tab: "Best overall", note: "Weighted score out of 100 for 2026. Choose a borough to zoom in.",
       ends: ["Lower score", "Higher score"], fmt: (v) => String(Math.round(v)) },
+    rent: { tab: "Rent", good: -1, short: "Rent", noChange: true, note: "Typical asking rent per month, November 2026, all home sizes together. Choose a borough, then a neighborhood.",
+      value: (b) => rentIn(b), fmt: (v) => money(v), fact: "typical asking rent per month", ends: ["Lower rent", "Higher rent"] },
     housing: { tab: "Housing violations", good: -1, short: "Housing violations", note: "Housing code violations per 1,000 residents, January 1 to November 15. Choose a borough, then a neighborhood.",
       changeNote: "Change in the number of housing code violations, 2025 to 2026.",
       value: (b, y) => 1000 * B[b].housing.total[y] / B[b].population, change: (b) => ratio(B[b].housing.total), fmt: (v) => v.toFixed(0), cfmt: signed,
@@ -59,16 +68,17 @@
   // Checked for colorblind separation: green, ochre and clay stay distinct.
   const RATING = [["All acceptable", "#00795c"], ["Mixed", "#e3a21a"], ["None acceptable", "#b8391f"]];
 
-  const state = { layer: "overall", view: "1", selected: null, zip: null, work: 0, weights: { housing: 5, calls: 5, commute: 5, subway: 5, parks: 5 } };
+  const state = { layer: "overall", view: "1", selected: null, zip: null, work: 0, budget: 6000, weights: { housing: 5, calls: 5, commute: 5, subway: 5, parks: 5 } };
 
   // Layers with figures by ZIP area. Pairs are [2025, 2026]; a year we lack is null.
   const allZips = Object.keys(Z);
   const ZIPS = {
     housing: { pair: (z) => Z[z].total, many: "Most violations", unit: "violations per 1,000 residents" },
     calls: { pair: (z) => Z[z].calls?.total ?? [null, null], many: "Most calls", unit: "calls per 1,000 residents" },
+    rent: { pair: (z) => [null, rentOf(z)], many: "Lowest rents", low: true, text: (v) => `${money(v)} a month`, none: "No rent figure" },
     commute: { pair: (z) => [null, Z[z].commute[state.work]], many: "Longest commutes", get unit() { return `minutes to ${job()}`; } },
   };
-  const zipRate = (m, z, y) => { const n = ZIPS[m].pair(z)[y]; return n == null ? null : m === "commute" ? n : 1000 * n / Z[z].population; };
+  const zipRate = (m, z, y) => { const n = ZIPS[m].pair(z)[y]; return n == null ? null : m === "commute" || m === "rent" ? n : 1000 * n / Z[z].population; };
   // A percentage change means little on a handful of records, so small ZIP areas get none.
   const zipChange = (m, z) => { const p = ZIPS[m].pair(z); return p[0] >= 100 && p[1] != null ? ratio(p) : null; };
   const zipChangeColor = d3.scaleLinear([-0.4, 0.4], [0, 1]).clamp(true);
@@ -226,26 +236,27 @@
     label.select(".l2").text((b) => { const v = val(b); return v == null ? "" : fmt(v); });
     // Shade ZIP areas where this layer and year have them. Otherwise show the outlines once a borough is chosen.
     const m = state.layer, byZip = !!ZIPS[m]?.has(view());
-    const zs = m === "overall" && state.selected ? zipScores() : null;
+    const zs = m === "overall" && (state.selected || budgetSet()) ? zipScores() : null;
     const zv = (z) => (change ? zipChange(m, z) : zipRate(m, z, +view()));
     const zipText = (z) => {
-      if (zs) return `Scores ${Math.round(zs[z])} out of 100`;
+      const r = rentOf(z);
+      if (zs) return `Scores ${Math.round(zs[z])} out of 100. ${r == null ? "No rent figure" : `${money(r)} a month${fits(z) ? "" : ", over your limit"}`}`;
       if (!byZip) return "Choose for neighborhood details";
       const v = zv(z);
-      return v == null ? "Too few to compare" : change ? `${signed(v)} from 2025` : `${v.toFixed(0)} ${ZIPS[m].unit}`;
+      return v == null ? ZIPS[m].none ?? "Too few to compare" : ZIPS[m].text ? ZIPS[m].text(v) : change ? `${signed(v)} from 2025` : `${v.toFixed(0)} ${ZIPS[m].unit}`;
     };
     const away = (b) => state.selected && b !== state.selected;
     boro.classed("away", (f) => away(f.properties.name));
     site.classed("away", (d) => away(names[d[1]]));
-    zip.attr("display", (f) => (byZip || Z[f.properties.zip].borough === state.selected ? null : "none"))
+    zip.attr("display", (f) => (byZip || (zs && !state.selected) || Z[f.properties.zip].borough === state.selected ? null : "none"))
       .classed("away", (f) => away(Z[f.properties.zip].borough))
       .classed("on", (f) => f.properties.zip === state.zip)
       .classed("outline", !byZip && !zs)
-      .attr("fill", (f) => { if (zs) return GREEN(zs[f.properties.zip] / 100); if (!byZip) return "transparent"; const v = zv(f.properties.zip); return v == null ? "#c9c8bb" : change ? DIV(zipChangeColor(v)) : CLAY(ZIPS[m].color(v)); })
+      .attr("fill", (f) => { if (zs) { const z = f.properties.zip; return fits(z) ? GREEN(zs[z] / 100) : rentOf(z) == null ? "#c9c8bb" : "#f4f0e2"; } if (!byZip) return "transparent"; const v = zv(f.properties.zip); return v == null ? "#c9c8bb" : change ? DIV(zipChangeColor(v)) : CLAY(ZIPS[m].color(v)); })
       .attr("aria-label", (f) => `${f.properties.zip}, ${zipName(f.properties.zip)}: ${zipText(f.properties.zip)}`)
       .on("mousemove", (e, f) => tip(e, `${f.properties.zip} ${zipName(f.properties.zip)}`, zipText(f.properties.zip)));
     zip.filter(".on").raise();
-    gE.attr("display", byZip || state.selected ? null : "none");
+    gE.attr("display", byZip || zs || state.selected ? null : "none");
     edge.classed("on", (f) => f.properties.name === state.selected);
     label.attr("display", (b) => (state.selected ? "none" : null));   // the panel names the place once zoomed in
     gS.attr("display", dots ? null : "none");
@@ -254,13 +265,17 @@
       site.attr("display", (d) => (d[5 + 2 * y] ? null : "none")).attr("fill", (d) => RATING[rating(d, y)][1]);
     }
     $("layer-note").textContent = (change ? L.changeNote : L.note) + (ZIPS[m] && !byZip ? " Neighborhood figures cover 2026 only." : "");
-    if (zs) $("layer-note").textContent = `Neighborhood scores for 2026, compared with all ${allZips.length} ZIP areas. Subway use is left out.`;
+    if (zs) $("layer-note").textContent = `Neighborhood scores for 2026, compared with all ${allZips.length} ZIP areas. Subway use is left out.${budgetSet() ? ` Shaded areas rent for ${money(state.budget)} or less.` : ""}`;
+    if (zs && !state.selected) label.select(".l2").text((b) => { const all = allZips.filter((z) => Z[z].borough === b); return `${all.filter(fits).length} of ${all.length} areas`; });
     const ends = change ? L.cends : L.ends;
+    const over = el("i"); over.style.cssText = "background:#f4f0e2;border:1px solid #949b86";
     const none = el("i"); none.style.background = "#c9c8bb";
     $("legend").replaceChildren(...(dots
       ? RATING.map(([t, c]) => { const i = el("i"); i.style.background = c; return el("span", {}, i, t); })
       : [(() => { const i = el("i", { className: "ramp" }); i.style.background = `linear-gradient(90deg, ${d3.range(0, 1.01, 0.1).map((t) => ramp(t))})`; return el("span", {}, ends[0], i, ends[1]); })(),
-        ...(byZip && change ? [el("span", {}, none, "Too few to compare")] : [])]));
+        ...(byZip && change ? [el("span", {}, none, "Too few to compare")] : []),
+        ...(zs && budgetSet() ? [el("span", {}, over, "Over your limit")] : []),
+        ...(m === "rent" || (zs && budgetSet()) ? [el("span", {}, none, "No rent figure")] : [])]));
   }
 
   function drawSide(score) {
@@ -282,18 +297,19 @@
           el("span", { className: "sc", textContent: (change ? L.cfmt : L.fmt)(v(b)) }), el("span", { className: "bar" }, bar)));
       })));
     if (ZIPS[state.layer]?.has(view())) side.append(zipList(allZips, "city"));
+    if (overall && budgetSet()) side.append(bestList(null));
   }
 
   const zipName = (z) => Z[z].name.replaceAll("/", ", ");
   function zipList(zips, where) {
     const change = view() === "change", y = change ? 1 : +view();
     const m = state.layer, v = (z) => (change ? zipChange(m, z) : zipRate(m, z, y));
-    const top = d3.sort(zips.filter((z) => v(z) != null), (z) => -v(z)).slice(0, 8);
+    const top = d3.sort(zips.filter((z) => v(z) != null), (z) => (ZIPS[m].low ? 1 : -1) * v(z)).slice(0, 8);
     return el("div", { className: "chart" }, el("h3", { textContent: `${change ? "Biggest increases" : ZIPS[m].many} in the ${where}` }),
-      el("p", { className: "sub", textContent: m === "commute" ? `Minutes to ${job()}, by ZIP area` : change ? "Change from 2025, by ZIP area" : `Per 1,000 residents in ${data.years[y]}, by ZIP area` }),
+      el("p", { className: "sub", textContent: m === "rent" ? "Asking rent per month, by ZIP area" : m === "commute" ? `Minutes to ${job()}, by ZIP area` : change ? "Change from 2025, by ZIP area" : `Per 1,000 residents in ${data.years[y]}, by ZIP area` }),
       el("ol", { className: "rank zips" }, ...top.map((z) => el("li", {}, el("button", { type: "button", onclick: () => selectZip(z) },
         el("span", { className: "n", textContent: z }), el("span", { className: "nm", textContent: zipName(z) }),
-        el("span", { className: "sc", textContent: change ? signed(v(z)) : v(z).toFixed(0) }))))));
+        el("span", { className: "sc", textContent: change ? signed(v(z)) : m === "rent" ? money(v(z)) : v(z).toFixed(0) }))))));
   }
 
   const plainType = (k) => (k === "Noise" ? "other noise" : k.replace(/^Noise - (.*)$/, "$1 noise").toLowerCase());
@@ -327,6 +343,8 @@
       el("p", { className: "sub", textContent: `ZIP ${z}, ${b}. About ${int(a.population)} residents.` }),
       ...scoreRows(z),
       el("h3", { className: "group", textContent: "In this neighborhood" }),
+      rentOf(z) == null ? row("Rent", "No data", "Zillow has no figure here", `${b}: ${money(rentIn(b))}`)
+        : row("Rent", money(rentOf(z)), `per month${a.rent[0] ? `, ${signed(ratio(a.rent))} from 2025` : ""}${fits(z) ? "" : ", over your limit"}`, `${b}: ${money(rentIn(b))}`),
       row("Housing violations", zipRate("housing", z, 1).toFixed(0), "per 1,000 residents", `${b}: ${LAYERS.housing.value(b, 1).toFixed(0)}`),
       el("p", { className: "sub", textContent: rank("housing") }),
       row("All violations", int(a.total[1]), c == null ? "too few for a percentage" : `${signed(c)} from 2025`, `${int(a.total[0])} in 2025`),
@@ -345,9 +363,13 @@
   function bestList(b) {
     const zs = zipScores();
     if (!zs) return el("p", { className: "sub after", textContent: "Turn up a slider other than subway to score neighborhoods." });
-    const top = d3.sort(allZips.filter((z) => Z[z].borough === b), (z) => -zs[z]).slice(0, 8);
-    return el("div", { className: "chart" }, el("h3", { textContent: `Best neighborhoods in ${b === "Bronx" ? "the Bronx" : b}` }),
-      el("p", { className: "sub", textContent: "Score out of 100 for your priorities, by ZIP area" }),
+    const here = allZips.filter((z) => !b || Z[z].borough === b), top = d3.sort(here.filter(fits), (z) => -zs[z]).slice(0, 8);
+    const unknown = here.filter((z) => rentOf(z) == null).length;
+    const where = b === "Bronx" ? "the Bronx" : b ?? "the city", limit = budgetSet() ? ` for ${money(state.budget)} or less` : "";
+    const note = budgetSet() && unknown ? ` ${unknown} ${unknown > 1 ? "areas have" : "area has"} no rent figure and ${unknown > 1 ? "are" : "is"} left out.` : "";
+    if (!top.length) return el("p", { className: "sub after", textContent: `No neighborhoods found in ${where}${limit}.${note}` });
+    return el("div", { className: "chart" }, el("h3", { textContent: `Best neighborhoods in ${where}${limit}` }),
+      el("p", { className: "sub", textContent: `Score out of 100 for your priorities, by ZIP area.${note}` }),
       el("ol", { className: "rank zips" }, ...top.map((z) => el("li", {}, el("button", { type: "button", onclick: () => selectZip(z) },
         el("span", { className: "n", textContent: z }), el("span", { className: "nm", textContent: zipName(z) }), el("span", { className: "sc", textContent: Math.round(zs[z]) }))))));
   }
@@ -366,7 +388,7 @@
       el("button", { type: "button", className: "link", textContent: "Back to all boroughs", onclick: () => select(null) }),
       el("h2", { textContent: b }),
       el("p", { className: "sub", textContent: score ? `Scores ${Math.round(score[b])} out of 100, number ${place} of 5 for your priorities.` : "Set a priority below for a score." }),
-      ...MEASURES.map((m) => {
+      ...["rent", ...MEASURES].map((m) => {
         const L = LAYERS[m];
         return el("button", { type: "button", className: "fact", onclick: () => { state.layer = m; draw(); } },
           el("span", { className: "k", textContent: L.short }), el("span", { className: "v", textContent: L.fmt(L.value(b, 1)) }),
@@ -423,17 +445,35 @@
       el("button", { type: "button", textContent: VIEWS[v], ariaPressed: String(v === state.view), onclick: () => { state.view = v; draw(); } })));
   }
 
+  // Lists above the sliders change length, so scroll by the difference to keep the slider under the pointer.
+  function drawHolding(slider) {
+    const box = $("side").parentElement, top = () => slider.getBoundingClientRect().top, before = top();
+    draw();
+    box.scrollTop += top() - before;
+    window.scrollBy({ top: top() - before, behavior: "instant" });
+  }
+
   // Built once: redrawing a slider while it is being dragged would drop it.
   function buildSliders() {
     const work = el("select", { id: "work", onchange: (e) => { state.work = +e.target.value; measureZips("commute"); zipPoints.commute = rankZips("commute"); draw(); } },
       ...data.jobs.map((j, i) => el("option", { value: i, textContent: j })));
-    $("weights").replaceChildren(el("label", { htmlFor: "work", className: "pick", textContent: "I work near" }), work, el("h3", { textContent: "How much does each matter to you?" }), ...MEASURES.map((m) => {
+    const cap = el("output", { className: "price" }), shownCap = () => (budgetSet() ? `Up to ${money(state.budget)}` : "Any price");
+    cap.htmlFor = "budget";
+    const budget = el("input", { type: "range", id: "budget", ...RENT }); budget.value = state.budget;
+    const paintCap = () => { cap.textContent = shownCap(); budget.setAttribute("aria-valuetext", shownCap()); budget.style.setProperty("--fill", `${100 * (state.budget - RENT.min) / (RENT.max - RENT.min)}%`); };
+    // The limit shows on the score map, so moving it goes there.
+    budget.oninput = () => { state.budget = +budget.value; state.layer = "overall"; paintCap(); drawHolding(budget); };
+    paintCap();
+    const marks = el("div", { className: "marks" }, ...["$2,000", "$3,000", "$4,000", "$5,000", "Any"].map((s) => el("span", { textContent: s })));
+    marks.setAttribute("aria-hidden", "true");
+    const rentBox = el("div", { className: "weight rent" }, el("label", { htmlFor: "budget", textContent: "Monthly rent" }), cap, marks, budget);
+    $("weights").replaceChildren(rentBox, el("label", { htmlFor: "work", className: "pick", textContent: "I work near" }), work, el("h3", { textContent: "How much does each matter to you?" }), ...MEASURES.map((m) => {
       const id = `w-${m}`, shown = (v) => (v ? `${v} of 10` : "Off");
       const out = el("output", { textContent: shown(state.weights[m]) });
       out.htmlFor = id;
       const input = el("input", { type: "range", id, min: 0, max: 10, step: 1, value: state.weights[m] });
       const paint = () => { input.style.setProperty("--fill", `${input.value * 10}%`); input.setAttribute("aria-valuetext", shown(+input.value)); };
-      input.oninput = () => { state.weights[m] = +input.value; out.textContent = shown(+input.value); paint(); draw(); };
+      input.oninput = () => { state.weights[m] = +input.value; out.textContent = shown(+input.value); paint(); drawHolding(input); };
       paint();
       return el("div", { className: "weight" }, el("label", { htmlFor: id, textContent: LAYERS[m].short }), out, input);
     }), el("div", { className: "ends" }, el("span", { textContent: "Not at all" }), el("span", { textContent: "A lot" })));
