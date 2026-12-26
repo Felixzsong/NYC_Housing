@@ -32,6 +32,8 @@ Three inputs are small enough to live in `data/`: `housing_summary.csv` (violati
 
 Rents come from `data/rent_by_zip.csv`: the November 2025 and November 2026 columns of the Zillow Observed Rent Index (ZORI) by ZIP.
 
+Crime comes from `data/crime_by_zip.csv`: 2025 NYPD complaints by level, placed in ZIP areas by `scripts/build_crime.py`.
+
 Commute times come from `data/commute.json`. To refresh them, run `python3 scripts/build_commute.py`, which downloads the current MTA timetable, and then run `build_site_data.py`.
 
 ## Credit

@@ -29,15 +29,17 @@
   const RENT = { min: 2000, max: 6000, step: 100 };
   const budgetSet = () => state.budget < RENT.max;
   const fits = (z) => !budgetSet() || (rentOf(z) != null && rentOf(z) <= state.budget);
-  // Rent and commute have a single, current figure, so they ignore the year buttons.
+  // Rent, crime and commute have a single figure, so they ignore the year buttons.
   const view = () => (LAYERS[state.layer].noChange ? "1" : state.view);
 
   // good: which direction is better. value(b, y): y is 0 for 2025, 1 for 2026.
   const LAYERS = {
-    overall: { tab: "Best overall", note: "Weighted score out of 100 for 2026. Choose a borough to zoom in.",
+    overall: { tab: "Best overall", note: "Weighted score out of 100. Choose a borough to zoom in.",
       ends: ["Lower score", "Higher score"], fmt: (v) => String(Math.round(v)) },
     rent: { tab: "Rent", good: -1, short: "Rent", noChange: true, note: "Typical asking rent per month, November 2026, all home sizes together. Choose a borough, then a neighborhood.",
       value: (b) => rentIn(b), fmt: (v) => money(v), fact: "typical asking rent per month", ends: ["Lower rent", "Higher rent"] },
+    crime: { tab: "Crime", good: -1, short: "Crime", noChange: true, right: "2025", note: "Felonies reported to police per 1,000 residents, 2025. Busy areas look higher because visitors are not counted as residents.",
+      value: (b) => 1000 * B[b].crime[0] / B[b].population, fmt: (v) => v.toFixed(0), fact: "felonies per 1,000 residents", ends: ["Fewer felonies", "More felonies"] },
     housing: { tab: "Housing violations", good: -1, short: "Housing violations", note: "Housing code violations per 1,000 residents, January 1 to November 15. Choose a borough, then a neighborhood.",
       changeNote: "Change in the number of housing code violations, 2025 to 2026.",
       value: (b, y) => 1000 * B[b].housing.total[y] / B[b].population, change: (b) => ratio(B[b].housing.total), fmt: (v) => v.toFixed(0), cfmt: signed,
@@ -60,7 +62,7 @@
       fact: "of inspections acceptable", ends: ["", ""], cends: ["Got worse", "Improved"],
       chart: { title: "Acceptable share by month", get: (b) => B[b].parks.monthly, fmt: d3.format(".0%"), zero: false } },
   };
-  const MEASURES = ["housing", "calls", "commute", "subway", "parks"];
+  const MEASURES = ["crime", "housing", "calls", "commute", "subway", "parks"];
   const VIEWS = { 1: "2026", 0: "2025", change: "Change" };
   const GREEN = d3.interpolateRgbBasis(["#d3e8d2", "#7dbd9a", "#1c8a68", "#0b4a37"]);
   const CLAY = d3.interpolateRgbBasis(["#f8e6cd", "#ecb083", "#cc6238", "#8a2611"]);
@@ -68,7 +70,7 @@
   // Checked for colorblind separation: green, ochre and clay stay distinct.
   const RATING = [["All acceptable", "#00795c"], ["Mixed", "#e3a21a"], ["None acceptable", "#b8391f"]];
 
-  const state = { layer: "overall", view: "1", selected: null, zip: null, work: 0, budget: 6000, weights: { housing: 5, calls: 5, commute: 5, subway: 5, parks: 5 } };
+  const state = { layer: "overall", view: "1", selected: null, zip: null, work: 0, budget: 6000, weights: { crime: 5, housing: 5, calls: 5, commute: 5, subway: 5, parks: 5 } };
 
   // Layers with figures by ZIP area. Pairs are [2025, 2026]; a year we lack is null.
   const allZips = Object.keys(Z);
@@ -76,6 +78,7 @@
     housing: { pair: (z) => Z[z].total, many: "Most violations", unit: "violations per 1,000 residents" },
     calls: { pair: (z) => Z[z].calls?.total ?? [null, null], many: "Most calls", unit: "calls per 1,000 residents" },
     rent: { pair: (z) => [null, rentOf(z)], many: "Lowest rents", low: true, text: (v) => `${money(v)} a month`, none: "No rent figure" },
+    crime: { pair: (z) => [null, Z[z].crime[0]], many: "Most felonies", unit: "felonies per 1,000 residents" },
     commute: { pair: (z) => [null, Z[z].commute[state.work]], many: "Longest commutes", get unit() { return `minutes to ${job()}`; } },
   };
   const zipRate = (m, z, y) => { const n = ZIPS[m].pair(z)[y]; return n == null ? null : m === "commute" || m === "rent" ? n : 1000 * n / Z[z].population; };
@@ -100,7 +103,7 @@
   const noParks = { sites: 0, ok: [0, 0], n: [0, 0] };
   // Many ZIP areas have few inspections, or none. Adding five at the borough's average keeps those from landing at 0 or 100 by luck.
   const parksEstimate = (z) => { const p = parksIn.get(z) ?? noParks; return (p.ok[1] + 5 * B[Z[z].borough].parks.share[1]) / (p.n[1] + 5); };
-  const ZIP_MEASURES = ["housing", "calls", "commute", "parks"];
+  const ZIP_MEASURES = ["crime", "housing", "calls", "commute", "parks"];
   const rankZips = (m) => {
     const v = (z) => (m === "parks" ? parksEstimate(z) : -zipRate(m, z, 1));   // higher is better
     const all = allZips.map(v);
@@ -265,7 +268,7 @@
       site.attr("display", (d) => (d[5 + 2 * y] ? null : "none")).attr("fill", (d) => RATING[rating(d, y)][1]);
     }
     $("layer-note").textContent = (change ? L.changeNote : L.note) + (ZIPS[m] && !byZip ? " Neighborhood figures cover 2026 only." : "");
-    if (zs) $("layer-note").textContent = `Neighborhood scores for 2026, compared with all ${allZips.length} ZIP areas. Subway use is left out.${budgetSet() ? ` Shaded areas rent for ${money(state.budget)} or less.` : ""}`;
+    if (zs) $("layer-note").textContent = `Neighborhood scores, compared with all ${allZips.length} ZIP areas. Subway use is left out.${budgetSet() ? ` Shaded areas rent for ${money(state.budget)} or less.` : ""}`;
     if (zs && !state.selected) label.select(".l2").text((b) => { const all = allZips.filter((z) => Z[z].borough === b); return `${all.filter(fits).length} of ${all.length} areas`; });
     const ends = change ? L.cends : L.ends;
     const over = el("i"); over.style.cssText = "background:#f4f0e2;border:1px solid #949b86";
@@ -306,7 +309,7 @@
     const m = state.layer, v = (z) => (change ? zipChange(m, z) : zipRate(m, z, y));
     const top = d3.sort(zips.filter((z) => v(z) != null), (z) => (ZIPS[m].low ? 1 : -1) * v(z)).slice(0, 8);
     return el("div", { className: "chart" }, el("h3", { textContent: `${change ? "Biggest increases" : ZIPS[m].many} in the ${where}` }),
-      el("p", { className: "sub", textContent: m === "rent" ? "Asking rent per month, by ZIP area" : m === "commute" ? `Minutes to ${job()}, by ZIP area` : change ? "Change from 2025, by ZIP area" : `Per 1,000 residents in ${data.years[y]}, by ZIP area` }),
+      el("p", { className: "sub", textContent: m === "crime" ? "Felonies per 1,000 residents in 2025, by ZIP area" : m === "rent" ? "Asking rent per month, by ZIP area" : m === "commute" ? `Minutes to ${job()}, by ZIP area` : change ? "Change from 2025, by ZIP area" : `Per 1,000 residents in ${data.years[y]}, by ZIP area` }),
       el("ol", { className: "rank zips" }, ...top.map((z) => el("li", {}, el("button", { type: "button", onclick: () => selectZip(z) },
         el("span", { className: "n", textContent: z }), el("span", { className: "nm", textContent: zipName(z) }),
         el("span", { className: "sc", textContent: change ? signed(v(z)) : m === "rent" ? money(v(z)) : v(z).toFixed(0) }))))));
@@ -345,6 +348,8 @@
       el("h3", { className: "group", textContent: "In this neighborhood" }),
       rentOf(z) == null ? row("Rent", "No data", "Zillow has no figure here", `${b}: ${money(rentIn(b))}`)
         : row("Rent", money(rentOf(z)), `per month${a.rent[0] ? `, ${signed(ratio(a.rent))} from 2025` : ""}${fits(z) ? "" : ", over your limit"}`, `${b}: ${money(rentIn(b))}`),
+      row("Felonies", zipRate("crime", z, 1).toFixed(0), "per 1,000 residents, 2025", `${b}: ${LAYERS.crime.fmt(LAYERS.crime.value(b))}`),
+      el("p", { className: "sub", textContent: `${rank("crime")} Police recorded ${int(a.crime[0])} felonies, ${int(a.crime[1])} misdemeanors and ${int(a.crime[2])} minor offenses.` }),
       row("Housing violations", zipRate("housing", z, 1).toFixed(0), "per 1,000 residents", `${b}: ${LAYERS.housing.value(b, 1).toFixed(0)}`),
       el("p", { className: "sub", textContent: rank("housing") }),
       row("All violations", int(a.total[1]), c == null ? "too few for a percentage" : `${signed(c)} from 2025`, `${int(a.total[0])} in 2025`),
@@ -393,7 +398,7 @@
         return el("button", { type: "button", className: "fact", onclick: () => { state.layer = m; draw(); } },
           el("span", { className: "k", textContent: L.short }), el("span", { className: "v", textContent: L.fmt(L.value(b, 1)) }),
           el("small", { textContent: L.fact }),
-          el("small", { textContent: L.noChange ? "average" : `${L.cfmt(L.change(b))} from 2025` }));
+          el("small", { textContent: L.noChange ? L.right ?? "average" : `${L.cfmt(L.change(b))} from 2025` }));
       })];
     const L = LAYERS[state.layer];
     if (L.chart) kids.push(lineChart(b, L.chart));
@@ -466,7 +471,7 @@
     paintCap();
     const marks = el("div", { className: "marks" }, ...["$2,000", "$3,000", "$4,000", "$5,000", "Any"].map((s) => el("span", { textContent: s })));
     marks.setAttribute("aria-hidden", "true");
-    const rentBox = el("div", { className: "weight rent" }, el("label", { htmlFor: "budget", textContent: "Monthly rent" }), cap, marks, budget);
+    const rentBox = el("div", { className: "weight rent" }, el("label", { htmlFor: "budget", textContent: "Monthly rent, whole home" }), cap, marks, budget);
     $("weights").replaceChildren(rentBox, el("label", { htmlFor: "work", className: "pick", textContent: "I work near" }), work, el("h3", { textContent: "How much does each matter to you?" }), ...MEASURES.map((m) => {
       const id = `w-${m}`, shown = (v) => (v ? `${v} of 10` : "Off");
       const out = el("output", { textContent: shown(state.weights[m]) });
