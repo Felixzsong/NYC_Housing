@@ -30,6 +30,8 @@ In the repository's Settings, open Pages, choose "Deploy from a branch", then yo
 
 Three inputs are small enough to live in `data/`: `housing_summary.csv` (violation counts by ZIP, neighborhood, class and rent-impairing status, summarised from the full HPD files), `311_by_zip.csv` (calls by ZIP, year and complaint type, January 1 to November 15; 2026 only so far, and adding 2025 rows turns on the neighborhood change view) and `zip_areas.csv` (ZIP area names and population estimates from NYC Health).
 
+Commute times come from `data/commute.json`. To refresh them, run `python3 scripts/build_commute.py`, which downloads the current MTA timetable, and then run `build_site_data.py`.
+
 ## Credit
 
 The analysis began as a [P8105 group project](https://github.com/lm3717/p8105_final_project_lm3717). d3 is included under its ISC licence.

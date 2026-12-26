@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where to live in New York City</title>
-<meta name="description" content="Compare New York City's five boroughs on housing violations, 311 calls, subway use and park inspections, 2025 and 2026.">
+<meta name="description" content="Compare New York City's five boroughs on housing violations, 311 calls, commute, subway use and park inspections, 2025 and 2026.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%231d6549'/><path d='M16 6 6 15h3v10h5v-6h4v6h5V15h3z' fill='white'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -47,18 +47,19 @@
   <h3>The borough ranking</h3>
   <p>For each measure, the best borough gets 100 and the worst gets 0, with the others placed in between. The overall score is the average, weighted by where you set each slider: a measure at 10 counts twice as much as one at 5, and one at 0 is left out. It always uses 2026 figures. Rent and crime are not included, so treat this as a comparison of living conditions, not a full answer to where you should live.</p>
   <h3>Neighborhood scores</h3>
-  <p>Zoom into a borough to see a score for each ZIP area. Here the points show where an area ranks among all 177: 100 is the best in the city, 0 the worst and 50 the middle. Your sliders weight housing, 311 and parks. Subway is left out because its figures cover whole boroughs. Where an area has few park inspections, its park points lean toward the borough average. Neighborhood and borough scores are worked out differently, so do not compare one with the other.</p>
+  <p>Zoom into a borough to see a score for each ZIP area. Here the points show where an area ranks among all 177: 100 is the best in the city, 0 the worst and 50 the middle. Your sliders weight housing, 311, commute and parks. Subway use is left out because its figures cover whole boroughs. Where an area has few park inspections, its park points lean toward the borough average. Neighborhood and borough scores are worked out differently, so do not compare one with the other.</p>
   <h3>The measures</h3>
   <ul>
     <li><b>Housing.</b> Housing code violations per 1,000 residents, January 1 to November 15, by ZIP area and borough. The city finds violations by inspecting, often after a complaint, so counts depend on who reports problems. Areas with many rental buildings also have more homes that can be cited.</li>
     <li><b>311 calls.</b> Quality-of-life complaints per 1,000 residents across 12 categories, January 1 to November 15, by borough for both years and by ZIP area for 2026. One persistent caller can lift a small area, so check which complaints lead. Water Maintenance is left out because the city appears to have relabelled those complaints in mid-2026. Calls reflect how readily people report problems as well as the problems themselves.</li>
+    <li><b>Commute.</b> Estimated door-to-door minutes on a weekday morning to the workplace you choose. It adds up walking to a station (or a short bus ride if it is far), half the usual wait, scheduled train times and transfers, and includes the Staten Island Ferry. Borough figures are averages weighted by population. It does not count express buses, commuter rail, other ferries, driving or delays, so trips from Staten Island and eastern Queens can look longer than they are. Use it to compare places, not to plan a trip.</li>
     <li><b>Subway.</b> Average daily station entries per 100 residents, January 1 to November 15. This measures use, not speed or reliability. Manhattan is high because commuters and visitors start trips there, and the Staten Island figure covers only the Staten Island Railway.</li>
     <li><b>Parks.</b> The share of rated park inspections marked acceptable, January to September. Each dot is one inspected site.</li>
   </ul>
   <h3>Reading the changes</h3>
   <p>2026 is Mayor Mamdani's first year in office. These figures show what changed between the two years. They cannot show that the administration caused it.</p>
   <h3>Sources</h3>
-  <p>NYC Open Data (<a href="https://data.cityofnewyork.us/Housing-Development/Housing-Maintenance-Code-Violations/wvxf-dwi5/about_data">housing violations</a>, <a href="https://data.cityofnewyork.us/d/erm2-nwe9">311 requests</a>, Parks Inspection Program), NY Open Data (<a href="https://data.ny.gov/d/5wq4-mkjj">MTA subway ridership</a>), the 2020 Census for borough population, and <a href="https://github.com/nychealth/coronavirus-data">NYC Health</a> for map outlines and ZIP area population estimates. The analysis began as a <a href="https://github.com/lm3717/p8105_final_project_lm3717">group project</a> for P8105.</p>
+  <p>NYC Open Data (<a href="https://data.cityofnewyork.us/Housing-Development/Housing-Maintenance-Code-Violations/wvxf-dwi5/about_data">housing violations</a>, <a href="https://data.cityofnewyork.us/d/erm2-nwe9">311 requests</a>, Parks Inspection Program), NY Open Data (<a href="https://data.ny.gov/d/5wq4-mkjj">MTA subway ridership</a>), the <a href="https://www.mta.info/developers">MTA subway timetable</a>, the 2020 Census for borough population, and <a href="https://github.com/nychealth/coronavirus-data">NYC Health</a> for map outlines and ZIP area population estimates. The analysis began as a <a href="https://github.com/lm3717/p8105_final_project_lm3717">group project</a> for P8105.</p>
 </section>
 </main>
 <script src="vendor/d3.min.js"></script>

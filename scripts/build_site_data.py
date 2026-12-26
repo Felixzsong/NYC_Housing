@@ -2,7 +2,8 @@
 
 Reads  data/raw/311.csv, mta_subway_boro.csv, parks_inspections.csv, parks_sites.csv,
        modzcta.geojson (NYC Health ZIP outlines, dissolved into borough shapes)
-       data/housing_summary.csv (violation counts), data/311_by_zip.csv (calls by ZIP, year and type), data/zip_areas.csv (NYC Health names, population)
+       data/housing_summary.csv (violation counts), data/311_by_zip.csv (calls by ZIP, year and type), data/zip_areas.csv (NYC Health names, population),
+       data/commute.json (from build_commute.py)
 Writes docs/data/site.json, boroughs.geojson, zips.geojson
 """
 import json
@@ -165,9 +166,12 @@ def main():
     (h, zips), c, s, (p, sites) = housing(areas), calls(), subway(), parks()
     for z, v in calls_by_zip().items():
         zips[z]["calls"] = v
+    commute = json.loads((ROOT / "data/commute.json").read_text())
+    for z in zips:
+        zips[z]["commute"] = commute["zips"][z]
     data = {"years": YEARS, "boroughs": {b: {
         "population": POPULATION[b], "housing": h[b], "calls": c[b], "subway": s[b], "parks": p[b]} for b in BOROUGHS},
-        "zips": zips, "sites": sites}
+        "zips": zips, "sites": sites, "jobs": commute["destinations"]}
     (OUT / "site.json").write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
     (OUT / "boroughs.geojson").write_text(json.dumps(boroughs_geojson(areas), separators=(",", ":")))
     (OUT / "zips.geojson").write_text(json.dumps(zips_geojson(), separators=(",", ":")))
